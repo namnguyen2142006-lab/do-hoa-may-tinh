@@ -5,7 +5,7 @@
     <title>Đồ họa máy tính · 15 đề ôn kiểm tra số 1</title>
     <meta
       name="description"
-      content="Luyện 15 đề trắc nghiệm Đồ họa máy tính. Chấm từng câu, giải thích cả bốn lựa chọn khi làm sai và tự lưu trên trình duyệt riêng."
+      content="Luyện 15 đề trắc nghiệm Đồ họa máy tính. Chấm ngay từng câu, giải thích cả bốn phương án sau mỗi lần chọn và tự lưu bài trên trình duyệt."
     />
     <meta name="robots" content="noindex,nofollow,noarchive" />
     <meta name="referrer" content="no-referrer" />
@@ -1520,11 +1520,13 @@
                 '</p>' +
                 (note ? '<span class="ref">' + esc(note[1]) + '</span>' : '') +
                 '</div>';
-              if (!ok)
-                html +=
-                  '<div class="morewhy"><strong>Vì sao hai phương án còn lại sai?</strong>' +
-                  other.map(j => oneWhy(j, false)).join('') +
-                  '</div>';
+              const remaining = ok ? 'ba' : 'hai';
+              html +=
+                '<div class="morewhy"><strong>Vì sao ' +
+                remaining +
+                ' phương án còn lại sai?</strong>' +
+                other.map(j => oneWhy(j, false)).join('') +
+                '</div>';
               html +=
                 figures(q, t, true) +
                 (q.tip
@@ -1585,7 +1587,7 @@
             )
             .join('')}</details>`;
           html +=
-            '<footer class="privacy">Chọn A–D để chấm ngay. Nếu sai, bạn sẽ thấy giải thích cho cả bốn lựa chọn. Mỗi câu đúng được 0,5 điểm. Đáp án, điểm và nháp chỉ lưu trong trình duyệt này. Xóa dữ liệu trang hoặc đóng cửa sổ ẩn danh có thể làm mất tiến độ.</footer>';
+            '<footer class="privacy">Chọn A–D để xem kết quả và giải thích cho cả bốn phương án, dù bạn chọn đúng hay sai. Mỗi câu đúng được 0,5 điểm. Đáp án, điểm và nháp chỉ lưu trong trình duyệt này. Xóa dữ liệu trang hoặc đóng cửa sổ ẩn danh có thể làm mất tiến độ.</footer>';
           root.innerHTML = html;
           if (focus) {
             const el = root.querySelector(
@@ -1674,12 +1676,10 @@
           confirmReset = false;
           if (mutate) touch();
           render(kbd ? focus : '');
-          if (!kbd && a.startsWith('pick')) {
+          if (a.startsWith('pick')) {
             const panel = root.querySelector('.feedback');
-            if (
-              panel &&
-              panel.getBoundingClientRect().top > window.innerHeight - 120
-            )
+            const top = panel?.getBoundingClientRect().top;
+            if (panel && (top < 0 || top > window.innerHeight - 120))
               panel.scrollIntoView({ block: 'start' });
           } else if (!kbd && a !== 'cancel' && a !== 'reset' && a !== 'clear') {
             const target = root.querySelector(

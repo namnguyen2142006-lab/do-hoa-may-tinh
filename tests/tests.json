@@ -7,11 +7,17 @@
       "anonymous quiz access",
       "correct answer feedback",
       "locked answers",
-      "reload persistence"
+      "reload persistence",
+      "all four explanations after a correct answer",
+      "no explanations before a choice"
     ],
-    "description": "A selection is graded and stays locked after a refresh.",
-    "steps": ["Open Đề 1 and choose D for Câu 1.", "Refresh the page."],
-    "expected": "The first question still shows D as correct and 1/20 answered. The four choices are locked."
+    "description": "Every choice has a visible explanation after a correct answer, including after a reload.",
+    "steps": [
+      "Open Đề 1, Câu 1 and verify no explanations are shown yet.",
+      "Choose D. Check the correct explanation and the three distinct reasons for A, B and C without expanding anything.",
+      "Refresh the page."
+    ],
+    "expected": "D is green and explains rendering the house from a model. The three remaining explanations cover license plate recognition, face detection and text recognition. All four remain visible after reload with the choices locked and 1/20 answered."
   },
   {
     "name": "Two independent students",
@@ -41,7 +47,8 @@
       "BSP diagrams",
       "scratchpad persistence",
       "formula guide",
-      "mobile UI"
+      "mobile UI",
+      "all option explanations on mobile"
     ],
     "description": "A student can move between exercises and return to an annotated question.",
     "steps": [
@@ -49,7 +56,7 @@
       "Go to Câu 19, check the BSP diagram, choose A and check the worked tree. Expand Quy ước và công thức ôn tập.",
       "Select Đề 15 then return to Đề 11 and Câu 10. Refresh the page."
     ],
-    "expected": "The table and saved note dx=8 return on question 10. The two correct answers remain marked in Đề 11 and Đề 15 is untouched. The tree and guide are readable."
+    "expected": "The table and saved note dx=8 return on question 10. The two correct answers remain marked in Đề 11 and Đề 15 is untouched. The tree and guide are readable. Each answered question shows four separate explanations alongside its worked solution."
   },
   {
     "name": "Finish and retry missed answers",
@@ -59,15 +66,16 @@
       "question keyboard shortcuts",
       "unfinished submission guard",
       "review and retry",
-      "separate retry score"
+      "separate retry score",
+      "all option explanations when retrying a missed question"
     ],
     "description": "The final score and original answers stay intact after targeted practice.",
     "steps": [
       "Open Đề 14. Go to Câu 20 and verify Xem kết quả is disabled before all answers are filled. Return to Câu 1.",
       "Answer the twenty questions in order with A A B B A B B A A B A B B A C B A B A B, pressing Câu tiếp after each except the last.",
-      "Click Xem kết quả and choose Luyện 1 câu sai. Answer B for the missed first question and click Xem kết quả.",
+      "Click Xem kết quả and choose Luyện 1 câu sai. Answer B for the missed first question, verify four explanations, then click Xem kết quả.",
       "Return to Về đề gốc."
     ],
-    "expected": "The original score is 9,5 out of 10 with only question 1 wrong. Practice scores 1/1 and preserves the original 19/20 result."
+    "expected": "The original score is 9,5 out of 10 with only question 1 wrong. Practice scores 1/1 and preserves the original 19/20 result. On retry, the correct B and the reasons A, C and D are wrong appear immediately."
   }
 ]
