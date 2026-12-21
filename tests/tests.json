@@ -1,0 +1,73 @@
+[
+  {
+    "name": "Instant grading and reload",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "anonymous quiz access",
+      "correct answer feedback",
+      "locked answers",
+      "reload persistence"
+    ],
+    "description": "A selection is graded and stays locked after a refresh.",
+    "steps": ["Open Đề 1 and choose D for Câu 1.", "Refresh the page."],
+    "expected": "The first question still shows D as correct and 1/20 answered. The four choices are locked."
+  },
+  {
+    "name": "Two independent students",
+    "viewport": "desktop",
+    "covers": [
+      "separate browser storage",
+      "wrong answer explanations",
+      "independent scores",
+      "reset confirmation and cancellation"
+    ],
+    "description": "Two anonymous learners keep separate answers even when using the same URL.",
+    "steps": [
+      "Actor A opens Đề 11 in one browser profile and chooses B for Câu 1.",
+      "Actor B opens the same public URL in a fresh, separate browser profile, goes to Đề 11 and chooses A for Câu 1. Neither signs in.",
+      "Actor B checks explanations for A, B, C and D, then clicks Làm lại đề 11 and Hủy. Check that the answer remains.",
+      "Actor B clicks Làm lại đề 11 and confirms Làm lại. Refresh both profiles."
+    ],
+    "expected": "B initially has a red A, a green B and four explanations. After the confirmed reset, Actor B sees 0/20 in Đề 11, while Actor A retains 1/20 and the correct B."
+  },
+  {
+    "name": "Practice diagrams and private scratch notes",
+    "viewport": "mobile",
+    "covers": [
+      "exam picker",
+      "question navigation",
+      "Midpoint table",
+      "BSP diagrams",
+      "scratchpad persistence",
+      "formula guide",
+      "mobile UI"
+    ],
+    "description": "A student can move between exercises and return to an annotated question.",
+    "steps": [
+      "Choose Đề 11 and Câu 10. Expand Nháp tự luận and enter dx=8. Choose A and inspect the pixel table.",
+      "Go to Câu 19, check the BSP diagram, choose A and check the worked tree. Expand Quy ước và công thức ôn tập.",
+      "Select Đề 15 then return to Đề 11 and Câu 10. Refresh the page."
+    ],
+    "expected": "The table and saved note dx=8 return on question 10. The two correct answers remain marked in Đề 11 and Đề 15 is untouched. The tree and guide are readable."
+  },
+  {
+    "name": "Finish and retry missed answers",
+    "viewport": "desktop",
+    "covers": [
+      "full exam scoring",
+      "question keyboard shortcuts",
+      "unfinished submission guard",
+      "review and retry",
+      "separate retry score"
+    ],
+    "description": "The final score and original answers stay intact after targeted practice.",
+    "steps": [
+      "Open Đề 14. Go to Câu 20 and verify Xem kết quả is disabled before all answers are filled. Return to Câu 1.",
+      "Answer the twenty questions in order with A A B B A B B A A B A B B A C B A B A B, pressing Câu tiếp after each except the last.",
+      "Click Xem kết quả and choose Luyện 1 câu sai. Answer B for the missed first question and click Xem kết quả.",
+      "Return to Về đề gốc."
+    ],
+    "expected": "The original score is 9,5 out of 10 with only question 1 wrong. Practice scores 1/1 and preserves the original 19/20 result."
+  }
+]
