@@ -2,16 +2,17 @@
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
-    <title>Đồ họa máy tính · 15 đề ôn kiểm tra số 1</title>
+    <title>Đồ họa máy tính · 20 đề ôn kiểm tra số 1</title>
     <meta
       name="description"
-      content="Luyện 15 đề trắc nghiệm Đồ họa máy tính. Chấm ngay từng câu, giải thích cả bốn phương án sau mỗi lần chọn và tự lưu bài trên trình duyệt."
+      content="20 đề Đồ họa máy tính gồm 15 đề luyện tập và 5 đề lý thuyết. Mỗi đề có 20 câu, chấm ngay và giải thích đủ bốn phương án."
     />
     <meta name="robots" content="noindex,nofollow,noarchive" />
     <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#132f61" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style>
+      /* Generated using AppDeploy UI skill */
       #dhmt-lab {
         color-scheme: light dark;
         --paper: #fff;
@@ -722,6 +723,49 @@
         border-radius: 22px;
         box-shadow: 0 5px 30px #152d6010;
       }
+      #dhmt-lab .examTabs.practice {
+        margin-bottom: 7px;
+      }
+      #dhmt-lab .examTabs.theory {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        margin-top: 0;
+      }
+      #dhmt-lab .theory button {
+        flex-direction: column;
+        gap: 1px;
+        padding: 6px 2px;
+        background: var(--soft);
+      }
+      #dhmt-lab .theory .kind {
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 600;
+      }
+      #dhmt-lab .theory button[aria-pressed='true'] .kind {
+        color: white;
+      }
+      #dhmt-lab .theory .subject {
+        display: none;
+      }
+      @container (min-width: 740px) {
+        #dhmt-lab .theory button {
+          display: grid;
+          grid-template-columns: auto auto;
+          justify-content: center;
+          column-gap: 6px;
+        }
+        #dhmt-lab .theory .subject {
+          display: inline;
+        }
+        #dhmt-lab .theory small {
+          grid-column: 1 / -1;
+        }
+      }
+      @container (max-width: 380px) {
+        #dhmt-lab .theory .kind {
+          font-size: 10px;
+        }
+      }
       #dhmt-lab .localInfo {
         display: flex;
         flex-wrap: wrap;
@@ -781,7 +825,7 @@
     <main
       lang="vi"
       id="dhmt-lab"
-      aria-label="Luyện 15 đề Đồ họa máy tính"
+      aria-label="Luyện 20 đề Đồ họa máy tính"
     ></main>
     <noscript>Hãy bật JavaScript để chọn đáp án và lưu bài.</noscript>
     <script>
@@ -1246,10 +1290,13 @@
             `<details class="sheet coords"><summary>Tọa độ và đường phân chia</summary><p>Gốc tọa độ ở góc dưới trái khung. Trục x sang phải, y lên trên. Mắt có thể nằm ngoài khung.</p><p>A có x = 180. B có 3y = 2x − 90. C nối (255, 140) với (330, 0).</p><p>D có 10x − 3y = 300. E có x + 2y = 260. I(60, 100). F nối (48, 60) với (180, 0).</p><p>Để xác định phía của mắt, kéo dài đường chứa đoạn đang xét. “Trái” và “phải” của D được xét tại cùng tung độ.</p></details>`
           );
         }
+        const theoryStart = 15;
         const group = (t, i) =>
-          t < 10 ? Math.floor(i / 5) : i < 6 ? 0 : i < 11 ? 1 : i < 16 ? 2 : 3;
+          t < 10 || t >= theoryStart
+            ? Math.floor(i / 5)
+            : i < 6 ? 0 : i < 11 ? 1 : i < 16 ? 2 : 3;
         const root = document.getElementById('dhmt-lab');
-        const labels = [
+        const standardLabels = [
           'Lý thuyết Bài 1',
           'Vẽ đoạn thẳng',
           'Biến đổi 2D',
@@ -1271,7 +1318,20 @@
           'BSP · Hướng pháp tuyến',
           'BSP · Đổi vị trí mắt',
           'BSP · Hai mảnh C1 và C2',
+          'Tổng quan đồ họa',
+          'Vẽ đường thẳng',
+          'Biến đổi 2D',
+          'Khử mặt khuất',
+          'Tổng hợp',
         ];
+        const theorySections = [
+          ['Hệ đồ họa và ứng dụng', 'Công nghệ hiển thị', 'Máy in và bộ nhớ video', 'Màu và VESA BIOS'],
+          ['Đoạn thẳng và lấy mẫu', 'DDA', 'Bresenham', 'Midpoint và hướng vẽ'],
+          ['Ma trận và tính chất hình học', 'Tọa độ thuần nhất', 'Biến đổi gộp', 'Tính chất và trường hợp đặc biệt'],
+          ['Phân loại và lọc mặt sau', 'Thuật toán họa sĩ', 'Z-buffer', 'Cây BSP'],
+          ['Tổng quan đồ họa', 'Vẽ đường thẳng', 'Biến đổi 2D', 'Khử mặt khuất'],
+        ];
+        // Keep the original key so the first 15 exams retain answers, notes and retries.
         const key = 'dhmt.kt1.luyen15.browser.v1';
         const letters = 'ABCD',
           esc = v =>
@@ -1303,7 +1363,7 @@
             !raw ||
             raw.v !== 1 ||
             !Array.isArray(raw.sets) ||
-            raw.sets.length !== bank.length ||
+            (raw.sets.length !== theoryStart && raw.sets.length !== bank.length) ||
             !valid(raw.t, raw.sets.length)
           )
             return null;
@@ -1435,15 +1495,35 @@
             done = ids.length - open.length,
             chosen = run.a[at],
             answered = chosen !== -1;
-          let html = `<div class="banner">${diagram}<div class="eyebrow">Đề ${String(t + 1).padStart(2, '0')} &nbsp; / &nbsp; ${retry ? 'Luyện lại' : levels[t]}</div><h2>Đồ họa máy tính</h2></div>
- <div class="localInfo"><strong>15 đề · 20 câu mỗi đề</strong><span data-save class="${localOK ? '' : 'no'}" role="status">${saveText()}</span></div>
- <nav class="examTabs" aria-label="Chọn đề">${s.sets.map((b, i) => button('set' + i, `Đề ${i + 1}<small>${b.a.filter(j => j >= 0).length}/20</small>`, '', `aria-pressed="${t === i}" aria-label="Đề ${i + 1}, ${levels[i]}, đã làm ${b.a.filter(j => j >= 0).length} trên 20"`)).join('')}</nav>`;
+          const theory = t >= theoryStart;
+          const labels = theorySections[t - theoryStart] || standardLabels;
+          const title = (theory ? 'Lý thuyết · ' : '') + levels[t];
+          const tab = (b, i) => {
+            const count = b.a.filter(j => j >= 0).length;
+            const special = i >= theoryStart;
+            const kind = special ? ' (Lý thuyết)' : '';
+            const description = special ? '<span class="subject">' + levels[i] + ' · </span>' : '';
+            return button(
+              'set' + i,
+              '<span>Đề ' + (i + 1) + '</span>' +
+                (special ? '<span class="kind">Lý thuyết</span>' : '') +
+                '<small>' + description + count + '/20</small>',
+              '',
+              'aria-pressed="' + (t === i) + '" aria-label="Đề ' + (i + 1) + kind +
+                ', ' + levels[i] + ', đã làm ' + count + ' trên 20"'
+            );
+          };
+          const tabs = s.sets.map(tab);
+          let html = `<div class="banner">${diagram}<div class="eyebrow">Đề ${String(t + 1).padStart(2, '0')} &nbsp; / &nbsp; ${retry ? 'Luyện lại · ' : ''}${title}</div><h2>Đồ họa máy tính</h2></div>
+ <div class="localInfo"><strong>20 đề · 20 câu mỗi đề</strong><span data-save class="${localOK ? '' : 'no'}" role="status">${saveText()}</span></div>
+ <nav class="examTabs practice" aria-label="Đề luyện tập 1–15">${tabs.slice(0, theoryStart).join('')}</nav>
+ <nav class="examTabs theory" aria-label="Đề lý thuyết 16–20">${tabs.slice(theoryStart).join('')}</nav>`;
           if (retry)
             html += `<div class="modebar"><strong>Luyện riêng câu sai</strong>${button('back', 'Về đề gốc', 'link')}</div>`;
           html += `<div class="meter"><div class="flex"><span><strong>${done}/${ids.length}</strong> đã làm</span><span class="ok">✓ ${good.length} đúng</span><span class="no">✕ ${bad.length} sai</span><strong>${retry ? open.length + ' còn lại' : fmt(good.length / 2) + '/10 điểm'}</strong></div><div class="track" role="progressbar" aria-label="Đã trả lời" aria-valuemin="0" aria-valuemax="${ids.length}" aria-valuenow="${done}"><div class="correctBar" style="width:${(100 * good.length) / ids.length}%"></div><div class="wrongBar" style="width:${(100 * bad.length) / ids.length}%"></div></div></div>`;
           html += `<div class="layout"><section aria-label="Bài làm">`;
           if (run.end && !open.length) {
-            html += `<div class="summary"><div class="topic">Kết quả ${retry ? 'luyện lại' : 'đề ' + (t + 1)}</div><div class="sc">${retry ? good.length : fmt(good.length / 2)}<small> / ${retry ? ids.length + ' câu đúng' : '10 điểm'}</small></div><h3>${bad.length ? 'Bạn trả lời đúng ' + good.length + '/' + ids.length + ' câu.' : 'Bạn đã trả lời đúng tất cả các câu!'}</h3>`;
+            html += `<div class="summary"><div class="topic">Kết quả ${retry ? 'luyện lại' : 'đề ' + (t + 1)}${theory ? ' · Lý thuyết' : ''}</div><div class="sc">${retry ? good.length : fmt(good.length / 2)}<small> / ${retry ? ids.length + ' câu đúng' : '10 điểm'}</small></div><h3>${bad.length ? 'Bạn trả lời đúng ' + good.length + '/' + ids.length + ' câu.' : 'Bạn đã trả lời đúng tất cả các câu!'}</h3>`;
             labels.forEach((name, g) => {
               const qs = ids.filter(i => group(t, i) === g);
               if (qs.length)
@@ -1461,7 +1541,8 @@
                   ? button('back', 'Về đề gốc', 'primary')
                   : button(
                       'set' + ((t + 1) % bank.length),
-                      'Sang đề ' + (((t + 1) % bank.length) + 1),
+                      'Sang đề ' + (((t + 1) % bank.length) + 1) +
+                        ((t + 1) % bank.length >= theoryStart ? ' (Lý thuyết)' : ''),
                       'primary'
                     ));
             html += '</div>';
@@ -1576,9 +1657,11 @@
           html += `<details class="sheet guide"><summary>Quy ước và công thức ôn tập</summary><p>${esc(formulas[0])}</p>${formulas
             .slice(1)
             .map((v, k) =>
-              t >= 10 && k === 7
+              t >= 10 && t < theoryStart && k === 7
                 ? 'Midpoint trong đề 11–15. Với đoạn đi lên và thoải, d₀ = 2dy − dx. Nếu d > 0 thì chọn NE và cộng 2(dy − dx). Nếu d ≤ 0 thì chọn E và cộng 2dy. Khi d = 0, hai pixel cách đều đường thẳng. Lúc này bộ đề chọn đi ngang cho Midpoint và đi chéo cho Bresenham.'
-                : v
+                : theory && k === 7
+                  ? 'Midpoint. Với p = 2v − u, trong đó u và v là độ dài theo trục chính và phụ, p âm thì chỉ bước theo trục chính, p dương thì đi chéo. Nếu p bằng 0, hai ứng viên cách đều đường. Dùng quy ước hòa của đề.'
+                  : v
             )
             .map(v =>
               /^\d\. /.test(v)
@@ -1626,6 +1709,13 @@
           } else if (a.startsWith('set') && valid(n, bank.length)) {
             s.t = n;
             focus = a;
+            if (window.location.hash !== '#de-' + (n + 1)) {
+              try {
+                window.history.replaceState(window.history.state, '', '#de-' + (n + 1));
+              } catch {
+                // Exam selection also works in local previews without history access.
+              }
+            }
           } else if (a.startsWith('goto') && ids.includes(n)) {
             run.at = n;
             run.end = false;
@@ -1743,6 +1833,16 @@
           }
         });
 
+        function linkedExam() {
+          const match = /^#de-(\d+)$/.exec(window.location.hash);
+          return match ? Number(match[1]) - 1 : -1;
+        }
+        window.addEventListener('hashchange', () => {
+          const index = linkedExam();
+          if (valid(index, bank.length)) action('set' + index);
+        });
+        const initialExam = linkedExam();
+        if (valid(initialExam, bank.length)) s.t = initialExam;
         render();
       })(
         [
@@ -6904,6 +7004,1321 @@
                 'Mắt trước D nên D vẽ trước C1.',
                 'Mắt trước A nên nhánh D phải vẽ trước.',
                 'Mắt sau B nên cần vẽ C2 trước B.',
+              ],
+            },
+          ],
+          // Đề 16 · Lý thuyết · Tổng quan đồ họa
+          [
+            {
+              q: 'Kỹ sư muốn đổi góc nhìn một chiếc cầu rồi dựng lại ảnh từ cùng dữ liệu. Nên lưu gì để làm được việc này?',
+              a: ['Độ phân giải màn hình', 'Mô hình hình học của cầu', 'Ảnh chụp màn hình lần trước', 'Bảng màu của ảnh'],
+              k: 1,
+              e: 'Mô hình lưu hình dạng và vị trí để dựng ảnh từ góc nhìn mới.',
+              src: 'Bài 1 · tr. 4–5',
+              why: [
+                'Số hàng và cột pixel không xác định hình dạng chiếc cầu.',
+                null,
+                'Ảnh phẳng thiếu thông tin các phần bị che ở góc cũ.',
+                'Bảng màu mô tả màu sắc, không mô tả vị trí các dầm cầu.',
+              ],
+            },
+            {
+              q: 'Bản đồ dùng độ đậm của màu để thể hiện lượng mưa từng huyện. Xét mục đích truyền đạt số liệu, đây là ứng dụng nào?',
+              a: ['Biểu diễn thông tin', 'Thiết kế có trợ giúp của máy tính', 'Giao diện người dùng', 'Nhận dạng ảnh'],
+              k: 0,
+              e: 'Màu mã hóa giá trị đo để người đọc so sánh các huyện.',
+              src: 'Bài 1 · tr. 6–12',
+              why: [
+                null,
+                'CAD phục vụ tạo và chỉnh sửa thiết kế, còn dữ liệu ở đây là lượng mưa đã đo.',
+                'Chưa có thao tác điều khiển nào được mô tả, trọng tâm là đọc số liệu.',
+                'Lượng mưa đã biết được chuyển thành ảnh, không phải suy ra từ ảnh.',
+              ],
+            },
+            {
+              q: 'Khi kéo một đỉnh, khâu nào tiếp nhận chuyển động chuột trước khi chương trình cập nhật mô hình?',
+              a: ['Mạch quét màn hình', 'Bảng tra màu', 'Thiết bị nhập và bộ phận xử lý sự kiện', 'Bộ đệm khung hình'],
+              k: 2,
+              e: 'Tín hiệu vị trí phải được tiếp nhận và chuyển cho chương trình xử lý.',
+              src: 'Bài 1 · tr. 9, 13–14',
+              why: [
+                'Mạch quét đưa dữ liệu ảnh ra màn hình theo trình tự.',
+                'Bảng tra đổi chỉ số thành màu hiển thị.',
+                null,
+                'Bộ đệm giữ ảnh đã tạo, không nhận thao tác chuột.',
+              ],
+            },
+            {
+              q: 'Trong phần mềm vẽ, kéo đỉnh làm thay đổi dữ liệu đa giác. Bước nào tạo ra điểm ảnh tương ứng để hiển thị?',
+              a: ['Lưu tọa độ con trỏ vào tệp', 'Thay toàn bộ bảng màu', 'Tăng tần số làm tươi', 'Chuyển các đối tượng hình học thành các pixel'],
+              k: 3,
+              e: 'Raster hóa xác định những vị trí trên lưới cần tô từ hình học mới.',
+              src: 'Bài 1 · tr. 13–14, 20–22',
+              why: [
+                'Ghi sự kiện không tạo ảnh của đa giác.',
+                'Thay màu không xác định biên mới của đa giác.',
+                'Quét lại ảnh cũ nhanh hơn không tạo ra hình học mới.',
+                null,
+              ],
+            },
+            {
+              q: 'Màn hình vector cổ điển phải vẽ lại một hình gồm nhiều đoạn rời. Yếu tố nào tác động trực tiếp tới thời gian vẽ lại?',
+              a: ['Số hàng của một bitmap cố định', 'Tổng lượng nét mà tia phải đi theo', 'Số mục trong bảng CLUT', 'Số bit chỉ số tại từng pixel nền'],
+              k: 1,
+              e: 'Tia vẽ trực tiếp từng nét nên danh sách nét phức tạp làm tăng công việc.',
+              src: 'Bài 1 · tr. 18–21',
+              why: [
+                'Quét lần lượt từng hàng của bitmap là cách hiển thị raster.',
+                null,
+                'Bảng màu không quyết định đường đi của tia vector.',
+                'Mô hình vẽ nét không cần duyệt mọi pixel nền như giả thiết này.',
+              ],
+            },
+            {
+              q: 'Trong CRT, bộ phận làm lệch tia bị hỏng trong khi cathode vẫn phát electron. Khả năng nào bị ảnh hưởng trực tiếp?',
+              a: ['Điều chỉnh ánh sáng qua lớp tinh thể lỏng', 'Phát electron từ cực nóng', 'Biến tia tử ngoại thành ánh sáng trong ô khí', 'Đưa chùm electron đến vị trí cần vẽ'],
+              k: 3,
+              e: 'Hệ làm lệch điều khiển hướng tia theo hai chiều của màn hình.',
+              src: 'Bài 1 · tr. 16–18',
+              why: [
+                'Cơ chế truyền sáng này thuộc LCD.',
+                'Việc phát electron vẫn diễn ra theo giả thiết.',
+                'Ô khí phát tia tử ngoại thuộc cơ chế Plasma.',
+                null,
+              ],
+            },
+            {
+              q: 'Ở chế độ quét xen kẽ, một trường hình khác một khung hình đầy đủ ở điểm nào?',
+              a: ['Một trường là toàn bộ ảnh ở độ sâu màu thấp hơn', 'Một trường chỉ chứa các dòng có vật chuyển động', 'Một trường chỉ chứa một trong hai nhóm dòng xen kẽ', 'Một trường chỉ mang một trong ba kênh màu'],
+              k: 2,
+              e: 'Hai trường chẵn và lẻ bổ sung nhau để tạo đủ các dòng của khung.',
+              src: 'Bài 1 · tr. 23–24',
+              why: [
+                'Số bit màu không phải tiêu chí chia trường.',
+                'Nhóm dòng phụ thuộc lượt quét, không phụ thuộc vật chuyển động.',
+                null,
+                'Quét xen kẽ chia dòng theo vị trí, không chia theo màu.',
+              ],
+            },
+            {
+              q: 'Một phòng chiếu cần màn hình lớn, người xem ngồi lệch sang hai bên. Theo bảng so sánh trong Bài 1, cặp ưu điểm nào của Plasma phù hợp nhất?',
+              a: ['Góc nhìn hẹp và không cần ô khí', 'Góc nhìn rộng và phù hợp kích thước lớn', 'Pixel nhỏ và tiêu thụ rất ít điện', 'Không cần phosphor và không bị suy giảm theo thời gian'],
+              k: 1,
+              e: 'Cả hai đặc điểm cùng đáp ứng yêu cầu bố trí phòng.',
+              src: 'Bài 1 · tr. 28–32',
+              why: [
+                'Plasma có góc nhìn rộng và sử dụng các ô khí.',
+                null,
+                'Slide nêu pixel Plasma tương đối lớn và mức tiêu thụ điện cao.',
+                'Ô khí kích thích phosphor và lớp này có thể yếu dần.',
+              ],
+            },
+            {
+              q: 'Đối với OLED trong bài giảng, cặp bộ phận và chức năng nào đúng?',
+              a: ['Anode tạo lỗ trống, cathode cung cấp electron', 'Tấm nền tạo lỗ trống, anode đỡ các lớp', 'Anode cung cấp electron, cathode tạo lỗ trống', 'Lớp hữu cơ chỉ lọc ánh sáng từ đèn nền'],
+              k: 0,
+              e: 'Hai điện cực đưa các loại hạt tải trái dấu vào cấu trúc hữu cơ.',
+              src: 'Bài 1 · tr. 33–36',
+              why: [
+                null,
+                'Tấm nền làm nhiệm vụ cơ học, còn anode là điện cực.',
+                'Vai trò của hai cực đã bị đảo.',
+                'OLED có lớp phát sáng hữu cơ nên không cần đèn nền kiểu LCD.',
+              ],
+            },
+            {
+              q: 'Một điểm ảnh phải tự phát sáng bằng vật liệu hữu cơ và tắt riêng để tạo vùng tối. Công nghệ nào phù hợp?',
+              a: ['Plasma', 'LCD dùng đèn nền LED', 'CRT màu', 'OLED'],
+              k: 3,
+              e: 'Lớp phát sáng hữu cơ của từng điểm ảnh được điều khiển bằng dòng điện.',
+              src: 'Bài 1 · tr. 30–36',
+              why: [
+                'Ô khí tạo tia tử ngoại kích thích lớp phosphor.',
+                'Đèn LED cấp sáng phía sau, còn tinh thể lỏng điều tiết ánh sáng.',
+                'Chùm electron kích thích phosphor trên mặt ống.',
+                null,
+              ],
+            },
+            {
+              q: 'Một máy in hóa đơn dùng giấy cảm nhiệt trực tiếp. Điều gì xảy ra tại vị trí cần in?',
+              a: ['Đầu in làm nóng cục bộ lớp nhạy nhiệt', 'Trống quang dẫn hút mực bột', 'Kim gõ qua băng mực', 'Tia electron kích thích phosphor'],
+              k: 0,
+              e: 'Giấy cảm nhiệt đổi màu tại vùng được gia nhiệt.',
+              src: 'Bài 1 · tr. 38–41',
+              why: [
+                null,
+                'Đó là cơ chế tạo ảnh của máy in laser.',
+                'Đó là cách máy in kim truyền mực lên giấy.',
+                'Đây là cơ chế hiển thị của CRT.',
+              ],
+            },
+            {
+              q: 'Một máy in dùng nhiệt ở khâu cố định mực bột lên giấy. Vì sao chỉ chi tiết này chưa đủ để kết luận đó là máy in nhiệt trực tiếp?',
+              a: ['Máy in laser dùng kim gõ để cố định mực', 'Mọi máy in dùng nhiệt đều dùng giấy cảm nhiệt', 'Máy in nhiệt trực tiếp bắt buộc có trống quang dẫn', 'Máy in laser cũng dùng nhiệt để cố định mực'],
+              k: 3,
+              e: 'Cần phân biệt nung chảy mực bột với làm đổi màu chính giấy cảm nhiệt.',
+              src: 'Bài 1 · tr. 38–41',
+              why: [
+                'Kim gõ thuộc máy in kim, không thay bộ sấy laser.',
+                'Bộ sấy máy laser có thể làm việc trên giấy thường.',
+                'Đầu nhiệt tác động lên giấy nhạy nhiệt, không cần trống tạo ảnh.',
+                null,
+              ],
+            },
+            {
+              q: 'Khi chọn chế độ hiển thị trên PC, cặp thông số nào mô tả trực tiếp lưới ảnh và lượng dữ liệu màu cho một pixel?',
+              a: ['Tốc độ CPU và dung lượng đĩa', 'Tần số quét và kích thước vật lý', 'Độ phân giải và độ sâu màu', 'Độ sáng và độ tương phản'],
+              k: 2,
+              e: 'Độ phân giải cho số điểm theo hai chiều, độ sâu cho số bit trên mỗi điểm.',
+              src: 'Bài 1 · tr. 42–48',
+              why: [
+                'Đây là đặc tính máy tính, không xác định cách mã hóa khung hình.',
+                'Hai màn hình cùng cỡ và tần số vẫn có thể có lưới và số bit khác nhau.',
+                null,
+                'Hai thông số quang học này không cho biết số bit lưu ảnh.',
+              ],
+            },
+            {
+              q: 'Theo ví dụ IBM PC trong Bài 1, vì sao cần kỹ thuật mở rộng bộ nhớ video khi tăng độ phân giải và số byte màu?',
+              a: ['Vì mỗi pixel phải lưu cả bảng màu', 'Vì ảnh nhiều màu luôn phải lưu dưới dạng vector', 'Vùng địa chỉ video truyền thống quá nhỏ cho khung hình mới', 'Vì màn hình không cho phép quét theo dòng'],
+              k: 2,
+              e: 'Khung ảnh có thể cần nhiều dữ liệu hơn vùng nhớ video mà PC chuẩn truy cập trực tiếp.',
+              src: 'Bài 1 · tr. 47',
+              why: [
+                'Pixel dùng bảng màu chỉ lưu một chỉ số tra cứu.',
+                'Ảnh màu vẫn có thể lưu dưới dạng raster.',
+                null,
+                'Tăng dung lượng ảnh không làm mất cơ chế quét dòng.',
+              ],
+            },
+            {
+              q: 'Một chương trình muốn tạo hiệu ứng nước chảy trên ảnh dùng bảng màu mà không ghi lại toàn bộ pixel. Nên làm gì?',
+              a: ['Thay độ sâu màu sau mỗi khung', 'Tăng tần số quét khi bảng màu vẫn cố định', 'Đảo thứ tự các hàng trong bộ đệm', 'Luân phiên giá trị màu ở các mục dành cho nước'],
+              k: 3,
+              e: 'Chỉ số pixel giữ nguyên nhưng màu tra được thay đổi theo thời gian.',
+              src: 'Bài 1 · tr. 47–51',
+              why: [
+                'Thay định dạng pixel có thể buộc tổ chức lại cả bộ đệm.',
+                'Quét nhanh hơn chỉ lặp lại cùng ảnh nếu dữ liệu và bảng tra không đổi.',
+                'Cách này phải thay dữ liệu bố trí điểm ảnh và làm đảo hình.',
+                null,
+              ],
+            },
+            {
+              q: 'Ảnh lưu trực tiếp ba thành phần RGB cho từng pixel. Vì sao sửa một mục CLUT không đổi được mọi điểm màu đỏ theo cách dùng ảnh chỉ số?',
+              a: ['Đỏ là kênh không thể thay đổi sau khi ghi', 'Pixel đã chứa giá trị màu thay vì chỉ số CLUT', 'CLUT chỉ hoạt động với ảnh đen trắng', 'Mọi pixel đỏ đều dùng chung chỉ số 0'],
+              k: 1,
+              e: 'Ở mô hình màu trực tiếp của bài, không có bước tra mục màu bằng chỉ số pixel.',
+              src: 'Bài 1 · tr. 49–51',
+              why: [
+                'Giá trị kênh đỏ vẫn sửa được bằng cách cập nhật dữ liệu màu.',
+                null,
+                'Bảng tra có thể chứa nhiều màu khác nhau.',
+                'Ảnh trực tiếp không quy định chỉ số chung cho màu đỏ.',
+              ],
+            },
+            {
+              q: 'Cần hỏi BIOS về đặc tính của một chế độ SVGA dự định dùng, chưa muốn kích hoạt chế độ đó. Chọn chức năng con nào?',
+              a: ['01h', '03h', '02h', '00h'],
+              k: 0,
+              e: '01h lấy thông tin của một chế độ cụ thể trước khi lựa chọn.',
+              src: 'Bài 1 · tr. 53',
+              why: [
+                null,
+                '03h cho biết chế độ đang dùng, không mô tả chế độ dự định chọn.',
+                '02h thực hiện đặt chế độ, làm thay đổi trạng thái hiện hành.',
+                '00h lấy thông tin chung về bộ điều khiển SVGA.',
+              ],
+            },
+            {
+              q: 'Theo bảng VESA, thao tác nào dùng chức năng 05h?',
+              a: ['Đọc hoặc đặt địa chỉ bắt đầu hiển thị', 'Điều khiển cửa sổ bộ nhớ ảnh', 'Lưu hoặc phục hồi trạng thái SVGA', 'Đọc hoặc đặt độ dài dòng quét logic'],
+              k: 1,
+              e: '05h cho phép chọn cửa sổ truy cập vùng nhớ hình ảnh.',
+              src: 'Bài 1 · tr. 53',
+              why: [
+                'Địa chỉ bắt đầu hiển thị thuộc 07h.',
+                null,
+                'Đó là chức năng 04h.',
+                'Độ dài dòng quét logic thuộc 06h.',
+              ],
+            },
+            {
+              q: 'Trình tự nào hợp lý cho chương trình đồ họa dùng BIOS theo bài giảng?',
+              a: ['Vẽ, nhận biết vỉ, đặt chế độ, kết thúc', 'Đặt chế độ, kết thúc, nhận biết vỉ, vẽ', 'Nhận biết vỉ, đặt chế độ, vẽ, kết thúc chế độ đồ họa', 'Nhận biết vỉ, vẽ, kết thúc, đặt chế độ'],
+              k: 2,
+              e: 'Cần biết khả năng phần cứng, chuẩn bị chế độ phù hợp rồi mới vẽ và dọn trạng thái.',
+              src: 'Bài 1 · tr. 56–57',
+              why: [
+                'Vẽ trước khi đặt chế độ có thể dùng sai cách bố trí bộ nhớ.',
+                'Chế độ đồ họa đã bị kết thúc trước khi vẽ.',
+                null,
+                'Đặt chế độ sau khi vẽ không chuẩn bị được môi trường cho lần vẽ đó.',
+              ],
+            },
+            {
+              q: 'Theo ví dụ BIOS trong Bài 1, chương trình đã đặt AH = 4Fh, AL = 02h để gọi INT 10h. Thanh ghi nào chứa mã chế độ SVGA muốn đặt?',
+              a: ['BX', 'AL', 'AH', 'AX'],
+              k: 0,
+              e: 'BX mang mã chế độ, còn AX đã dùng để chọn dịch vụ VESA và chức năng con.',
+              src: 'Bài 1 · tr. 56–57',
+              why: [
+                null,
+                'AL mang chức năng đặt chế độ 02h trong lời gọi VESA này.',
+                'AH mang mã dịch vụ 4Fh.',
+                'AX đã ghép hai giá trị 4Fh và 02h để chỉ định thao tác.',
+              ],
+            },
+          ],
+          // Đề 17 · Lý thuyết · Vẽ đường thẳng
+          [
+            {
+              q: 'Vì sao một đoạn thẳng trong hệ tọa độ thế giới cần qua bước chuyển đổi trước khi tô lên màn hình raster?',
+              a: ['Mỗi màu đòi hỏi một hệ tọa độ riêng', 'Thiết bị chỉ tô được các vị trí trên lưới pixel', 'Mọi điểm thế giới đều có tọa độ nguyên', 'Màn hình chỉ vẽ được các đường ngang'],
+              k: 1,
+              e: 'Điểm hình học có tọa độ liên tục nên cần chọn mẫu trên lưới rời rạc.',
+              src: 'Bài 3 · tr. 5–6',
+              why: [
+                'Màu và vị trí là các thuộc tính khác nhau.',
+                null,
+                'Tọa độ mô hình có thể là số thực.',
+                'Đường xiên vẫn biểu diễn được bằng nhiều pixel.',
+              ],
+            },
+            {
+              q: 'Điều kiện nào biến một đường gấp khúc thông thường thành đường gấp khúc khép kín?',
+              a: ['Các cạnh liên tiếp cùng màu', 'Các đoạn có cùng chiều dài', 'Có ít nhất ba đoạn nối tiếp', 'Điểm cuối trùng với điểm đầu'],
+              k: 3,
+              e: 'Cạnh cuối quay lại vị trí xuất phát, tạo thành vòng kín.',
+              src: 'Bài 3 · tr. 6–7',
+              why: [
+                'Màu không quyết định sự khép kín.',
+                'Một chuỗi đoạn bằng nhau vẫn có thể hở.',
+                'Ba đoạn vẫn có thể tạo thành đường hở.',
+                null,
+              ],
+            },
+            {
+              q: 'Giữ hai đầu mút và độ rộng, thay một đường liền bằng đường gạch đứt. Thuộc tính nào thay đổi?',
+              a: ['Độ dày nét', 'Hệ số góc', 'Chiều dài đoạn hình học', 'Kiểu nét'],
+              k: 3,
+              e: 'Kiểu nét quy định vị trí tô và bỏ qua dọc theo đường.',
+              src: 'Bài 3 · tr. 8, 26',
+              why: [
+                'Bề rộng vẫn như cũ theo đề.',
+                'Hướng hình học được xác định bởi hai đầu mút đã giữ nguyên.',
+                'Các khoảng trống không làm dịch chuyển đầu mút.',
+                null,
+              ],
+            },
+            {
+              q: 'Đối với đoạn dốc có độ biến thiên y lớn hơn độ biến thiên x về trị tuyệt đối, vì sao nên lấy y làm trục chính?',
+              a: ['Để không bỏ qua hàng nằm giữa hai mẫu', 'Để biến hệ số góc thành số nguyên', 'Để luôn tăng y dù đoạn đi xuống', 'Để mọi bước đều đi chéo'],
+              k: 0,
+              e: 'Mỗi bước y đi một đơn vị, còn độ tăng tuyệt đối của x không vượt một.',
+              src: 'Bài 3 · tr. 10–13',
+              why: [
+                null,
+                'Đổi biến lặp không bảo đảm tỉ số là số nguyên.',
+                'Chiều bước còn phụ thuộc thứ tự hai đầu mút.',
+                'Chỉ một số bước cần thay đổi cả hai tọa độ.',
+              ],
+            },
+            {
+              q: 'Khi nối các đoạn thành một đường gấp khúc có nét đứt liên tục, nên xử lý đỉnh chung thế nào?',
+              a: ['Khởi động lại mẫu tại mọi đỉnh', 'Bỏ đỉnh chung khỏi cả hai đoạn', 'Tính đỉnh chung hai lần để giữ nhịp', 'Tính đỉnh chung một lần và tiếp tục mẫu nét'],
+              k: 3,
+              e: 'Đếm mỗi vị trí một lần giúp giữ nhịp tô qua góc gấp.',
+              src: 'Bài 3 · tr. 7–8, 26–27',
+              why: [
+                'Mỗi cạnh sẽ bắt đầu lại từ đầu mẫu nên nhịp có thể lệch.',
+                'Có thể để trống một điểm mà mẫu yêu cầu tô.',
+                'Đếm lặp làm mẫu tiến thừa một bước.',
+                null,
+              ],
+            },
+            {
+              q: 'Đặc điểm nào giải thích tên gọi thuật toán tăng dần của DDA?',
+              a: ['Tính lại giao điểm từ đầu cho mỗi pixel', 'Cộng một lượng cố định vào tọa độ thực ở mỗi bước', 'Tăng dần độ dày của nét', 'Tăng hệ số góc sau khi tô mỗi điểm'],
+              k: 1,
+              e: 'DDA tận dụng độ dốc không đổi của đoạn để suy ra mẫu kế tiếp.',
+              src: 'Bài 3 · tr. 13–15',
+              why: [
+                'DDA dùng giá trị bước trước để tránh tính lại toàn bộ.',
+                null,
+                'Độ dày không phải đại lượng được tích lũy trong DDA.',
+                'Hệ số góc của một đoạn thẳng cố định.',
+              ],
+            },
+            {
+              q: 'Trong DDA, biến y thực có phần lẻ. Sau khi tô pixel, giá trị nào cần giữ để tính bước sau?',
+              a: ['Tung độ thực chưa làm tròn', 'Chỉ phần lẻ của y', 'Tung độ đã làm tròn xuống', 'Chỉ số hàng vừa tô'],
+              k: 0,
+              e: 'Giữ phần lẻ để những bước nhỏ có thể tích lũy thành thay đổi hàng.',
+              src: 'Bài 3 · tr. 13–15',
+              why: [
+                null,
+                'Mất phần nguyên khiến vị trí tuyệt đối bị sai.',
+                'Làm tròn xuống liên tục gây lệch về một phía.',
+                'Ghi đè bằng hàng nguyên làm mất phần lẻ sau mỗi bước.',
+              ],
+            },
+            {
+              q: 'Mã DDA đơn giản dùng m = dy/dx và tăng x đến điểm cuối. Vì sao không thể dùng nguyên mã cho đoạn thẳng đứng?',
+              a: ['dy luôn bằng 0', 'Đoạn đứng không có điểm nguyên', 'dx bằng 0 khiến phép chia không xác định', 'Hệ số góc khi đó bằng 0'],
+              k: 2,
+              e: 'Nên bước theo y và giữ x cố định cho đoạn đứng có hai đầu khác nhau.',
+              src: 'Bài 3 · tr. 13–15',
+              why: [
+                'Đoạn đứng khác điểm có dy khác 0.',
+                'Có thể chọn các điểm nguyên cùng hoành độ.',
+                null,
+                'Hệ số góc bằng 0 thuộc đoạn nằm ngang.',
+              ],
+            },
+            {
+              q: 'Hai đầu mút trùng nhau. Trong DDA tổng quát, thao tác nào phải xảy ra trước khi tính lượng tăng mỗi bước?',
+              a: ['Đổi chỗ hai đầu mút rồi chia', 'Gán độ dốc bằng 1 rồi đi chéo một bước', 'Kiểm tra số bước bằng 0 và tô điểm duy nhất', 'Chọn y làm trục chính rồi chia cho dy'],
+              k: 2,
+              e: 'Độ biến thiên cả hai trục đều bằng 0 nên phải tránh chia cho số bước.',
+              src: 'Bài 3 · tr. 13–15',
+              why: [
+                'Đổi chỗ không làm hai điểm khác nhau.',
+                'Đi thêm một bước sẽ tạo điểm ngoài đoạn.',
+                null,
+                'dy cũng bằng 0.',
+              ],
+            },
+            {
+              q: 'Với tọa độ âm, vì sao ép kiểu nguyên theo hướng về 0 sau khi cộng 0,5 có thể cho sai pixel gần nhất?',
+              a: ['Phép cắt về 0 khác phép lấy sàn trên số âm', 'Phép ép kiểu luôn làm tròn ra xa 0', 'Tọa độ âm không có số nguyên gần nhất', 'Mọi độ dốc âm đều làm tròn sai'],
+              k: 0,
+              e: 'Ví dụ với −1,8, cộng 0,5 rồi cắt về 0 cho −1 trong khi số gần nhất là −2.',
+              src: 'Bài 3 · tr. 13–15',
+              why: [
+                null,
+                'Giả thiết đã nêu rõ phép ép cắt về 0.',
+                'Số thực âm vẫn có thể làm tròn như số dương.',
+                'Vấn đề nằm ở giá trị cần làm tròn, không phụ thuộc riêng dấu độ dốc.',
+              ],
+            },
+            {
+              q: 'Lợi thế tính toán chính của Bresenham khi hai đầu mút nguyên là gì?',
+              a: ['Chỉ dùng một phép chia thực ở mỗi bước', 'Cập nhật biến quyết định bằng cộng, trừ và so sánh số nguyên', 'Không cần biết tọa độ điểm cuối', 'Chỉ vẽ hai đầu mút'],
+              k: 1,
+              e: 'Các hiệu tọa độ và số gia có thể tính trước ở dạng nguyên.',
+              src: 'Bài 3 · tr. 16–21',
+              why: [
+                'Cách lập biến quyết định nguyên loại bỏ phép chia trong vòng lặp.',
+                null,
+                'Hai đầu mút xác định độ chênh và vị trí dừng.',
+                'Thuật toán vẫn chọn các pixel dọc đoạn.',
+              ],
+            },
+            {
+              q: 'Với x tăng và 0 \u003c m \u003c 1, vì sao chỉ cần so sánh hai pixel ở hàng y và y + 1 của cột tiếp theo?',
+              a: ['Đường lý tưởng chỉ đi qua tâm pixel', 'Pixel ở hàng y luôn gần hơn', 'Mỗi cột, đường lý tưởng tăng dưới một hàng', 'Mọi đường xiên đều có cùng độ dốc'],
+              k: 2,
+              e: 'Từ pixel gần nhất hiện tại, hàng mới chỉ có thể giữ nguyên hoặc tăng một.',
+              src: 'Bài 3 · tr. 18–21',
+              why: [
+                'Hầu hết mẫu của đường xiên nằm giữa các tâm pixel.',
+                'Nếu đường vượt trung điểm thì hàng trên có thể gần hơn.',
+                null,
+                'Kết luận dựa vào khoảng của m đã nêu.',
+              ],
+            },
+            {
+              q: 'Bresenham có dx \u003e 0. Vì sao có thể nhân hiệu khoảng cách với dx để xây dựng tham số nguyên mà vẫn giữ cách chọn điểm?',
+              a: ['Nhân với số dương giữ nguyên dấu và trường hợp bằng 0', 'Mọi phép nhân đều giữ dấu', 'Nhân dx biến mọi khoảng cách thành 0', 'dx luôn bằng 1'],
+              k: 0,
+              e: 'Quyết định dựa vào dấu, nên có thể khử mẫu dương mà không đổi nhánh.',
+              src: 'Bài 3 · tr. 19–21',
+              why: [
+                null,
+                'Nhân số âm đảo dấu và nhân 0 xóa thông tin.',
+                'Chỉ hiệu bằng 0 mới giữ giá trị 0 khi dx dương.',
+                'Bước tăng x là 1, còn dx là độ chênh toàn đoạn.',
+              ],
+            },
+            {
+              q: 'Hai tài liệu dùng d = dx − 2dy và p = 2dy − dx cho bước đầu của cùng đoạn thoải. Muốn hai cách chọn cùng pixel, phải làm gì?',
+              a: ['Đảo dấu ở bước đầu là đủ', 'Đảo dấu số gia và chiều so sánh, giữ cùng cách xử lý hòa', 'Giữ nguyên mọi bất đẳng thức và số gia', 'Đổi quy tắc hòa sang pixel đối diện'],
+              k: 1,
+              e: 'Vì p = −d, mỗi lần cập nhật cũng phải duy trì quan hệ trái dấu.',
+              src: 'Bài 3 · tr. 20–21',
+              why: [
+                'Nếu số gia không đổi dấu thì từ bước sau hai biến có thể mất quan hệ.',
+                null,
+                'Hai biến trái dấu nên cùng phép so sánh có thể đi sang nhánh khác.',
+                'Khi hai biến đều bằng 0, đổi pixel làm hai dãy khác nhau.',
+              ],
+            },
+            {
+              q: 'Theo quy ước Bresenham ở trang 21 với d₀ = dx − 2dy, x tăng và đường đi lên thoải, d = 0 thuộc nhánh nào?',
+              a: ['Tăng x và giữ nguyên y', 'Dừng vì đã tới điểm cuối', 'Giữ x và tăng y', 'Tăng cả x và y'],
+              k: 3,
+              e: 'Bài giảng chỉ giữ y khi d dương. Giá trị 0 đi vào nhánh còn lại.',
+              src: 'Bài 3 · tr. 20–21',
+              why: [
+                'Nhánh này ứng với d \u003e 0 theo quy ước đang xét.',
+                'Hòa khoảng cách không cho biết đã hết đoạn.',
+                'Trục chính x phải tăng sau mỗi bước.',
+                null,
+              ],
+            },
+            {
+              q: 'Midpoint xét trung điểm của hai đối tượng nào khi chọn pixel kế tiếp?',
+              a: ['Hai tâm pixel ứng viên ở bước tiếp theo', 'Hai đầu của đường chéo màn hình', 'Hai đầu mút của cả đoạn', 'Điểm đầu và pixel vừa vẽ'],
+              k: 0,
+              e: 'Điểm nằm giữa hai tâm là ranh giới để so sánh độ gần của chúng.',
+              src: 'Bài 3 · tr. 22–25',
+              why: [
+                null,
+                'Kích thước màn hình không xác định hai ứng viên cục bộ.',
+                'Trung điểm toàn đoạn không thay đổi theo từng bước.',
+                'Cặp này nằm trên phần đã đi qua.',
+              ],
+            },
+            {
+              q: 'Hàm đường thẳng F(M) bằng 0 tại trung điểm M của hai pixel ứng viên. Kết luận hình học nào đúng?',
+              a: ['Cả hai tâm nhất thiết nằm trên đường', 'Luôn phải chọn pixel phía trên', 'Thuật toán phải bỏ qua cột này', 'Đường lý tưởng đi qua M và hai ứng viên cách đều đường'],
+              k: 3,
+              e: 'Hai tâm đối xứng qua M nên khoảng cách đến đường đi qua M bằng nhau. Khi làm bài phải theo quy tắc hòa đã nêu.',
+              src: 'Bài 3 · tr. 22–25',
+              why: [
+                'Điểm giữa thuộc đường không kéo theo hai đầu đều thuộc đường.',
+                'Hình học chỉ cho biết hòa, quy tắc chọn cần được quy định.',
+                'Vẫn cần đại diện cho cột bằng một pixel.',
+                null,
+              ],
+            },
+            {
+              q: 'Một người thay hàm F(x,y) bằng −F(x,y) khi viết Midpoint. Yếu tố nào thay đổi?',
+              a: ['Vị trí hình học của đường', 'Dấu phân loại hai phía của đường', 'Tọa độ trung điểm hai ứng viên', 'Các vị trí xảy ra hòa'],
+              k: 1,
+              e: 'Tập điểm bằng 0 giữ nguyên nhưng các giá trị dương và âm đổi chỗ.',
+              src: 'Bài 3 · tr. 22–25',
+              why: [
+                'F = 0 và −F = 0 có cùng nghiệm.',
+                null,
+                'M được xác định từ hai tâm pixel, độc lập với dấu hàm.',
+                'Giá trị bằng 0 vẫn bằng 0 sau khi đổi dấu.',
+              ],
+            },
+            {
+              q: 'Với đoạn đi lên thoải và cùng quy tắc hòa, vì sao Bresenham và Midpoint dạng chuẩn thường chọn cùng dãy pixel?',
+              a: ['Mỗi bước luôn tô cả hai ứng viên', 'Cả hai đều phải tích lũy tọa độ thực như DDA', 'Cả hai cùng quyết định đường đi gần tâm ứng viên nào hơn', 'Hai thuật toán luôn dùng biến có cùng dấu'],
+              k: 2,
+              e: 'So sánh chênh lệch khoảng cách và xét phía của trung điểm cho cùng ngưỡng chọn.',
+              src: 'Bài 3 · tr. 18–25',
+              why: [
+                'Dạng chuẩn chọn một trong hai tâm.',
+                'Có thể dùng biểu thức nguyên tăng dần ở cả hai thuật toán.',
+                null,
+                'Đổi cách định nghĩa có thể đảo dấu mà vẫn chọn cùng điểm.',
+              ],
+            },
+            {
+              q: 'Khi vẽ đoạn có độ dốc âm, đi từ trái sang phải và độ dốc có trị tuyệt đối nhỏ hơn 1, cặp bước nào hợp lý?',
+              a: ['Đi sang phải hoặc sang phải và lên', 'Đi xuống ở mọi bước, đôi khi sang phải', 'Đi sang phải hoặc sang phải và xuống', 'Đi lên hoặc đi lên và sang trái'],
+              k: 2,
+              e: 'x tăng từng đơn vị, còn y giữ nguyên hoặc giảm một theo hướng đoạn.',
+              src: 'Bài 3 · tr. 26–27',
+              why: [
+                'Tăng y làm sai hướng của độ dốc âm.',
+                'Dùng y làm trục chính có thể bỏ qua các cột của đoạn thoải.',
+                null,
+                'Cả hướng di chuyển và trục chính đều sai.',
+              ],
+            },
+          ],
+          // Đề 18 · Lý thuyết · Biến đổi 2D
+          [
+            {
+              q: 'Tính chất nào cho phép tính trước tích các ma trận biến đổi rồi áp dụng cho nhiều đỉnh mà vẫn giữ nguyên thứ tự thao tác?',
+              a: ['Tính kết hợp của phép nhân ma trận', 'Tính giao hoán của mọi ma trận', 'Tính đối xứng của mọi ma trận biến đổi', 'Mọi ma trận đều tự nghịch đảo'],
+              k: 0,
+              e: 'A(BC) và (AB)C cho cùng kết quả khi kích thước phù hợp, nên có thể nhóm phép nhân.',
+              src: 'Bài 5 · tr. 4–5, 18',
+              why: [
+                null,
+                'Thông thường AB khác BA, do đó không được tự đổi thứ tự.',
+                'Ví dụ ma trận tịnh tiến thuần nhất thường không đối xứng.',
+                'Phần lớn các phép quay không tự triệt tiêu khi thực hiện hai lần.',
+              ],
+            },
+            {
+              q: 'Khi nhân hai ma trận A và B theo thứ tự AB, điều kiện kích thước nào cần thỏa mãn?',
+              a: ['Số hàng của A bằng số cột của B', 'Hai ma trận có cùng số phần tử', 'Cả hai bắt buộc là ma trận vuông', 'Số cột của A bằng số hàng của B'],
+              k: 3,
+              e: 'Mỗi hàng của A cần cùng số phần tử với mỗi cột của B để lấy tích vô hướng.',
+              src: 'Bài 5 · tr. 4–5',
+              why: [
+                'Đây là hai kích thước ngoài, không phải hai chiều được ghép.',
+                'Cùng số phần tử chưa bảo đảm hai chiều bên trong khớp nhau.',
+                'Ma trận chữ nhật cũng nhân được nếu kích thước ghép phù hợp.',
+                null,
+              ],
+            },
+            {
+              q: 'Phép nào có thể dời gốc tọa độ đến một điểm khác khi áp dụng cho mọi điểm trong mặt phẳng?',
+              a: ['Quay quanh O', 'Co giãn quanh O', 'Tịnh tiến theo một vectơ khác 0', 'Đối xứng qua đường đi qua O'],
+              k: 2,
+              e: 'Ảnh của O bằng chính vectơ dịch khi xét từ gốc.',
+              src: 'Bài 5 · tr. 9–11',
+              why: [
+                'O là tâm quay nên đứng yên.',
+                'Nhân hai tọa độ 0 với hệ số vẫn cho 0.',
+                null,
+                'Mọi điểm trên trục đối xứng đều được giữ nguyên.',
+              ],
+            },
+            {
+              q: 'Phép nào bảo toàn khoảng cách giữa mọi cặp điểm nhưng đảo chiều thứ tự các đỉnh của một tam giác không suy biến?',
+              a: ['Đối xứng qua một đường thẳng', 'Phóng to đều với hệ số lớn hơn 1', 'Quay nửa vòng quanh O', 'Tịnh tiến về phía trái'],
+              k: 0,
+              e: 'Phản xạ là phép đẳng cự làm đổi chiều định hướng của hình.',
+              src: 'Bài 5 · tr. 9–11',
+              why: [
+                null,
+                'Các độ dài đều tăng theo hệ số phóng.',
+                'Quay bảo toàn cả độ dài lẫn chiều định hướng.',
+                'Dời mọi đỉnh cùng vectơ không đảo thứ tự định hướng.',
+              ],
+            },
+            {
+              q: 'Một phép affine khả nghịch biến hai đường thẳng song song phân biệt thành gì?',
+              a: ['Hai đường cong cùng độ cong', 'Một đường thẳng duy nhất', 'Hai đường luôn vuông góc', 'Hai đường thẳng song song phân biệt'],
+              k: 3,
+              e: 'Hai đường có cùng phương sau biến đổi và tính khả nghịch ngăn chúng nhập thành một.',
+              src: 'Bài 5 · tr. 9–11',
+              why: [
+                'Ảnh của đường thẳng qua phép affine khả nghịch vẫn là đường thẳng.',
+                'Gộp hai đường phân biệt sẽ làm mất tính một đối một.',
+                'Biến đổi affine khả nghịch bảo toàn tính song song.',
+                null,
+              ],
+            },
+            {
+              q: 'Vì sao dùng tọa độ thuần nhất khi cần gộp tịnh tiến với quay trong 2D?',
+              a: ['Để bỏ hoàn toàn tọa độ y', 'Để viết cả hai phép bằng phép nhân ma trận cùng kích thước', 'Để mọi phép biến đổi trở nên giao hoán', 'Để loại bỏ mọi sai số làm tròn'],
+              k: 1,
+              e: 'Thành phần w giúp đưa số hạng tịnh tiến vào ma trận 3 × 3 và ghép bằng phép nhân.',
+              src: 'Bài 5 · tr. 12–16',
+              why: [
+                'Một điểm 2D vẫn cần đủ hai thông tin vị trí.',
+                null,
+                'Biểu diễn thuần nhất không làm thay đổi thứ tự tác động.',
+                'Sai số vẫn có thể xuất hiện khi tính toán số thực.',
+              ],
+            },
+            {
+              q: 'Khi nào hai bộ ba thuần nhất biểu diễn cùng một điểm hữu hạn?',
+              a: ['Chỉ cần cùng w', 'Chỉ cần cùng x và y, bất kể w', 'Cả hai cùng có w = 0', 'Bộ này bằng một bội khác 0 của bộ kia và w khác 0'],
+              k: 3,
+              e: 'Chia hai tọa độ đầu cho w sẽ triệt tiêu hệ số chung.',
+              src: 'Bài 5 · tr. 12–15',
+              why: [
+                'Hai điểm khác nhau đều có thể viết với w = 1.',
+                'Nếu w thay đổi riêng lẻ thì các tỉ số x/w và y/w có thể đổi.',
+                'Dạng w = 0 không biểu diễn điểm hữu hạn trong hệ đang dùng.',
+                null,
+              ],
+            },
+            {
+              q: 'Tịnh tiến cùng một vectơ lên hai điểm A, B. Vì sao vectơ từ A đến B không đổi?',
+              a: ['Hai phần tịnh tiến triệt tiêu khi lấy hiệu hai điểm', 'Vì mọi điểm đều có w = 0', 'Vì tịnh tiến luôn đưa A về O', 'Vì tịnh tiến giữ nguyên từng đầu mút'],
+              k: 0,
+              e: 'Ta có (B + t) − (A + t) = B − A. Vectơ hiệu có w = 0.',
+              src: 'Bài 5 · tr. 12–16',
+              why: [
+                null,
+                'Điểm hữu hạn chuẩn hóa có w = 1, còn hiệu của hai điểm có w = 0.',
+                'Chỉ một vectơ dịch riêng mới đưa A về O.',
+                'Từng đầu thay đổi nếu vectơ dịch khác 0.',
+              ],
+            },
+            {
+              q: 'Theo quy ước vectơ cột (x, y, 1)ᵀ, hai lượng dịch của ma trận tịnh tiến 2D nằm ở đâu?',
+              a: ['Hai phần tử đầu của hàng cuối', 'Hai phần tử ngoài đường chéo của khối 2 × 2', 'Hai phần tử trên cùng của cột cuối', 'Hai phần tử đầu trên đường chéo chính'],
+              k: 2,
+              e: 'Các phần tử này nhân với w = 1 rồi cộng vào x và y.',
+              src: 'Bài 5 · tr. 16–17',
+              why: [
+                'Vị trí đó thường xuất hiện khi dùng vectơ hàng, không khớp quy ước đề.',
+                'Chúng trộn x với y, không cộng một lượng dịch cố định.',
+                null,
+                'Thay hai hệ số này sẽ tác động đến tỉ lệ theo các trục.',
+              ],
+            },
+            {
+              q: 'Một giáo trình dùng vectơ hàng còn đề bài dùng vectơ cột. Muốn biểu diễn cùng phép biến đổi khi đổi quy ước, cần làm gì với ma trận tương ứng?',
+              a: ['Luôn lấy ma trận nghịch đảo', 'Lấy ma trận chuyển vị', 'Đảo thứ tự hai tọa độ x và y của điểm', 'Đổi dấu toàn bộ góc quay và giữ nguyên mọi phần tử khác'],
+              k: 1,
+              e: 'Từ P′ = MP suy ra P′ᵀ = PᵀMᵀ. Vị trí các phần tử phải đổi theo quy ước.',
+              src: 'Bài 5 · tr. 16–18',
+              why: [
+                'Nghịch đảo hoàn tác phép biến đổi, khác với đổi cách viết.',
+                null,
+                'Đổi trục tọa độ không phải chuyển vectơ cột thành hàng.',
+                'Cách này không chuyển các thành phần tịnh tiến từ cột sang hàng.',
+              ],
+            },
+            {
+              q: 'Muốn co giãn quanh tâm I khác O bằng phép co giãn chuẩn quanh O, thao tác hình học nào phải thực hiện đầu tiên?',
+              a: ['Co giãn trực tiếp quanh O', 'Phản xạ qua I', 'Tịnh tiến theo −I', 'Tịnh tiến theo +I'],
+              k: 2,
+              e: 'Phải đưa tâm cần giữ cố định về gốc để dùng phép co giãn chuẩn.',
+              src: 'Bài 5 · tr. 18–20',
+              why: [
+                'Khi đó tâm cố định sẽ là O và I có thể di chuyển.',
+                'Phản xạ tâm giữ I tại chỗ nên chưa đưa được I về O.',
+                null,
+                'Phép này đưa I đến 2I thay vì về gốc.',
+              ],
+            },
+            {
+              q: 'Với vectơ cột, thực hiện phép A trước rồi phép B. Vì sao ma trận gộp là BA?',
+              a: ['A đứng sát vectơ điểm và tác động trước', 'Vì phải lấy nghịch đảo của cả A và B', 'B luôn có độ ưu tiên cao hơn A', 'Vì AB và BA luôn bằng nhau'],
+              k: 0,
+              e: 'Áp dụng lần lượt cho P được B(AP) = (BA)P.',
+              src: 'Bài 5 · tr. 18–22',
+              why: [
+                null,
+                'Ghép phép không yêu cầu hoàn tác từng phép.',
+                'Tên ma trận không quy định độ ưu tiên.',
+                'Hai phép biến đổi nói chung không giao hoán.',
+              ],
+            },
+            {
+              q: 'Dùng một điểm để phát hiện nhanh lỗi quên tịnh tiến trở lại sau khi quay quanh tâm I khác O. Nên kiểm tra điểm nào?',
+              a: ['Một điểm bất kỳ, vì mọi điểm phải đứng yên', 'Điểm đối diện I qua O, vì nó luôn là tâm thứ hai', 'O, vì mọi phép quay phải giữ O', 'Chính I, vì ảnh đúng của I phải là I'],
+              k: 3,
+              e: 'Khi thiếu bước dịch về, I biến thành O và lỗi lộ rõ.',
+              src: 'Bài 5 · tr. 21–22',
+              why: [
+                'Điểm ngoài tâm thường di chuyển khi quay.',
+                'Phép quay góc khác bội 360° chỉ có một tâm cố định trong mặt phẳng.',
+                'Quay quanh I khác O thường làm O đổi chỗ.',
+                null,
+              ],
+            },
+            {
+              q: 'Muốn kéo giãn riêng theo một hướng xiên qua O bằng phép co giãn dọc Ox, cần làm gì?',
+              a: ['Chỉ tịnh tiến hướng đó đến O', 'Co giãn đều theo cả hai trục', 'Quay về Ox, co giãn rồi quay tiếp cùng góc như lần đầu', 'Quay hướng đó trùng Ox, co giãn theo Ox rồi quay ngược lại'],
+              k: 3,
+              e: 'Hai phép quay đưa hướng cần biến đổi về trục chuẩn và khôi phục hướng ban đầu.',
+              src: 'Bài 5 · tr. 23–24',
+              why: [
+                'Tịnh tiến không thay đổi phương của đường.',
+                'Cách này thay đổi mọi hướng với cùng tỉ lệ.',
+                'Hai góc quay cùng dấu thường để lại một góc quay ngoài ý muốn.',
+                null,
+              ],
+            },
+            {
+              q: 'Muốn hoàn tác chuỗi thao tác khả nghịch gồm quay, co giãn rồi tịnh tiến. Thao tác hoàn tác đầu tiên là gì?',
+              a: ['Tịnh tiến thêm cùng vectơ', 'Tịnh tiến theo vectơ đối', 'Co giãn với hệ số nghịch đảo ngay', 'Quay góc đối ngay tại tâm cũ'],
+              k: 1,
+              e: 'Phép cuối được gỡ trước, sau đó mới đảo co giãn và quay.',
+              src: 'Bài 5 · tr. 18–24',
+              why: [
+                'Dịch cùng chiều làm tăng độ dịch thay vì triệt tiêu.',
+                null,
+                'Thao tác này có thể làm thay đổi cả vectơ dịch chưa gỡ.',
+                'Làm vậy khi hình vẫn còn bị dịch có thể quay sai vị trí.',
+              ],
+            },
+            {
+              q: 'Khi co giãn theo hai trục với một hệ số bằng 0, điều gì khiến phép biến đổi không khả nghịch trên toàn mặt phẳng?',
+              a: ['Nhiều điểm khác nhau có thể có cùng một ảnh', 'Vì hệ số còn lại bắt buộc phải âm', 'Phép biến đổi tự động trở thành phép quay', 'Mọi điểm đều đổi thành điểm ở vô cực'],
+              k: 0,
+              e: 'Thông tin theo trục có hệ số 0 bị mất, nên không xác định duy nhất điểm ban đầu.',
+              src: 'Bài 5 · tr. 19–20',
+              why: [
+                null,
+                'Tính suy biến đã xuất hiện kể cả khi hệ số còn lại dương.',
+                'Phép quay luôn bảo toàn khoảng cách, còn phép này có thể ép hai điểm trùng nhau.',
+                'Phép co giãn affine này vẫn giữ w = 1 cho điểm đã chuẩn hóa.',
+              ],
+            },
+            {
+              q: 'Nếu chỉ một hệ số co giãn âm và hệ số kia dương, điều gì xảy ra với định hướng của tam giác không suy biến?',
+              a: ['Định hướng luôn được giữ nguyên', 'Tam giác luôn co lại thành đoạn thẳng', 'Chiều đi quanh ba đỉnh bị đảo', 'Tam giác luôn giữ nguyên diện tích'],
+              k: 2,
+              e: 'Tích của hai hệ số có giá trị âm nên diện tích có hướng đổi dấu.',
+              src: 'Bài 5 · tr. 19–20',
+              why: [
+                'Chỉ đổi dấu một trục gây đảo định hướng.',
+                'Cả hai hệ số đều khác 0 nên hình không suy biến.',
+                null,
+                'Độ lớn diện tích còn phụ thuộc trị tuyệt đối của tích hai hệ số.',
+              ],
+            },
+            {
+              q: 'Phép quay quanh O và phép co giãn nào dưới đây có thể đổi thứ tự với nhau cho mọi góc quay?',
+              a: ['Phóng to gấp đôi quanh tâm khác O', 'Co giãn đều theo cả hai trục quanh O', 'Co giãn hai trục với hai hệ số dương khác nhau', 'Chỉ kéo giãn theo Ox'],
+              k: 1,
+              e: 'Ma trận kI giao hoán với mọi ma trận quay quanh cùng gốc.',
+              src: 'Bài 5 · tr. 19–22',
+              why: [
+                'Tâm khác gốc tạo thêm thành phần dịch, thường không giao hoán với quay quanh O.',
+                null,
+                'Quay một góc vuông sẽ đổi vai trò hai trục có tỉ lệ khác nhau.',
+                'Quay trước có thể khiến hướng được kéo giãn đổi so với hình ban đầu.',
+              ],
+            },
+            {
+              q: 'Với phép trượt x′ = x + ky, y′ = y và k khác 0, đường nào gồm toàn các điểm đứng yên?',
+              a: ['Trục Oy', 'Trục Ox', 'Đường y = x', 'Đường y = 1'],
+              k: 1,
+              e: 'Trên Ox ta có y = 0 nên lượng trượt ky bằng 0.',
+              src: 'Bài 5 · tr. 25',
+              why: [
+                'Điểm có x = 0 và y khác 0 vẫn bị dịch ngang.',
+                null,
+                'Ngoài O, các điểm trên đường này có y khác 0 nên vẫn trượt.',
+                'Mỗi điểm trên đó bị dịch ngang một lượng k.',
+              ],
+            },
+            {
+              q: 'Liên tiếp phản xạ qua hai đường thẳng song song phân biệt. Phép gộp thuộc loại nào?',
+              a: ['Đồng nhất', 'Quay quanh giao điểm hai đường', 'Tịnh tiến', 'Phản xạ qua đường nằm giữa'],
+              k: 2,
+              e: 'Mỗi phản xạ đảo hướng một lần. Hai lần tạo độ dịch cố định vuông góc hai trục, bằng hai lần khoảng cách giữa chúng.',
+              src: 'Bài 5 · tr. 25',
+              why: [
+                'Hai phản xạ chỉ triệt tiêu theo cách này khi hai trục trùng nhau.',
+                'Hai đường song song phân biệt không có giao điểm hữu hạn.',
+                null,
+                'Một lần phản xạ đảo định hướng, còn hai lần thì giữ định hướng.',
+              ],
+            },
+          ],
+          // Đề 19 · Lý thuyết · Khử mặt khuất
+          [
+            {
+              q: 'Điểm phân biệt chính giữa khử mặt khuất trong không gian đối tượng và trong không gian ảnh là gì?',
+              a: ['So sánh hình học các mặt hoặc xét từng mẫu ảnh', 'Chỉ nhóm không gian ảnh mới cần biết hướng nhìn', 'Một nhóm chỉ dùng cho 2D, nhóm kia chỉ dùng cho 3D', 'Một nhóm dùng màu, nhóm kia chỉ dùng ảnh xám'],
+              k: 0,
+              e: 'Nhóm thứ nhất xử lý hình học các mặt. Nhóm thứ hai quyết định ở mức mẫu ảnh, điển hình là Z-buffer.',
+              src: 'Bài 8 · tr. 42',
+              why: [
+                null,
+                'Quan hệ trước sau của các mặt hình học cũng phụ thuộc góc nhìn.',
+                'Cả hai đều giải quyết che khuất khi hiển thị cảnh 3D.',
+                'Cả hai đều có thể áp dụng khi vẽ ảnh màu.',
+              ],
+            },
+            {
+              q: 'Vì sao lọc mặt sau có thể loại sớm một số mặt của khối kín, đục nhìn từ bên ngoài?',
+              a: ['Vì mỗi khối chỉ có một mặt nhìn thấy', 'Các mặt quay lưng về mắt bị che bởi phần khối gần mắt hơn', 'Vì mặt sau luôn có màu tối hơn', 'Vì mọi mặt ở xa hơn tâm khối đều quay lưng'],
+              k: 1,
+              e: 'Hướng của pháp tuyến ngoài cho phép loại mặt quay lưng trước khi xét các pixel.',
+              src: 'Bài 8 · tr. 43–45',
+              why: [
+                'Có thể nhìn thấy đồng thời nhiều mặt của hình hộp.',
+                null,
+                'Màu và chiếu sáng không xác định mặt trước hay mặt sau.',
+                'Khoảng cách đến tâm không xác định hướng mặt.',
+              ],
+            },
+            {
+              q: 'Với khối lõm kín, một mặt vượt qua phép lọc mặt sau. Có thể kết luận điều gì?',
+              a: ['Mặt hướng về phía mắt nhưng vẫn có thể bị phần khác che', 'Phải loại hết các mặt của khối lõm', 'Mặt chắc chắn ở gần mắt nhất', 'Mọi pixel của mặt đều nhìn thấy'],
+              k: 0,
+              e: 'Hướng mặt chỉ là một điều kiện. Phần nhô của khối lõm có thể chắn đường nhìn tới mặt đó.',
+              src: 'Bài 8 · tr. 43–45',
+              why: [
+                null,
+                'Vẫn có thể loại mặt quay lưng rồi dùng thêm phép thử che khuất.',
+                'Tích vô hướng cho biết hướng tương đối, không xếp hạng khoảng cách.',
+                'Lọc mặt sau chưa so sánh độ sâu giữa các phần cùng hướng về mắt.',
+              ],
+            },
+            {
+              q: 'Khi tạo pháp tuyến bằng tích có hướng của hai cạnh không song song, việc đổi thứ tự hai vectơ gây hệ quả nào?',
+              a: ['Pháp tuyến quay vào nằm trong mặt', 'Pháp tuyến trở thành vectơ 0', 'Pháp tuyến chỉ đổi độ dài', 'Pháp tuyến đổi chiều, độ dài giữ nguyên'],
+              k: 3,
+              e: 'v × u bằng −(u × v), vì vậy dấu kiểm tra hướng có thể đảo.',
+              src: 'Bài 8 · tr. 44–47',
+              why: [
+                'Tích có hướng vẫn vuông góc với cả hai cạnh.',
+                'Với hai cạnh không song song, đổi thứ tự không làm tích bị triệt tiêu.',
+                'Độ lớn bằng diện tích hình bình hành, không đổi khi hoán vị hai cạnh.',
+                null,
+              ],
+            },
+            {
+              q: 'Dùng pháp tuyến ngoài N và vectơ V từ mặt tới mắt. Nếu chuyển sang vectơ từ mắt tới mặt, cần sửa phép thử thế nào để giữ cùng kết luận khi tích khác 0?',
+              a: ['Đảo chiều bất đẳng thức so sánh với 0', 'Giữ nguyên dấu so sánh', 'So sánh độ dài hai vectơ', 'Chỉ lấy trị tuyệt đối của tích'],
+              k: 0,
+              e: 'Vectơ mới là −V nên tích vô hướng đổi dấu. Điều kiện dương trước đây thành điều kiện âm.',
+              src: 'Bài 8 · tr. 45–48',
+              why: [
+                null,
+                'Khi chỉ đảo hướng nhìn, giữ phép thử cũ sẽ đảo kết luận.',
+                'Độ dài không cho biết chúng tạo góc nhọn hay tù.',
+                'Trị tuyệt đối xóa thông tin về hướng trước và sau.',
+              ],
+            },
+            {
+              q: 'Vì sao thuật toán họa sĩ thường vẽ các mặt đục từ xa đến gần?',
+              a: ['Để bỏ qua hoàn toàn độ sâu của mặt', 'Để mọi pixel chỉ được ghi đúng một lần', 'Để mặt gần ghi đè đúng phần chung với mặt xa', 'Để mặt xa che mặt gần'],
+              k: 2,
+              e: 'Màu vẽ sau thay thế màu cũ ở vùng chồng lấp nên mặt gần phải được vẽ sau.',
+              src: 'Bài 8 · tr. 49–50',
+              why: [
+                'Muốn xếp thứ tự phải xét quan hệ xa gần.',
+                'Vùng chồng nhau có thể bị tô đi tô lại.',
+                null,
+                'Mục tiêu hiển thị là mặt gần che mặt xa ở cùng hướng nhìn.',
+              ],
+            },
+            {
+              q: 'Hai đa giác có khoảng độ sâu chồng nhau nhưng hình chiếu của chúng rời nhau. Khi dùng thuật toán họa sĩ, xử lý nào phù hợp?',
+              a: ['Luôn phải cắt cả hai tại cùng một độ sâu', 'Có thể đổi thứ tự nếu không còn ràng buộc khác', 'Phải gán cho chúng cùng màu', 'Phải bỏ mặt xa hơn'],
+              k: 1,
+              e: 'Không có pixel chung nên hai mặt không ghi đè lên nhau.',
+              src: 'Bài 8 · tr. 49–50',
+              why: [
+                'Khoảng z giao nhau chưa đủ để kết luận có che khuất trên ảnh.',
+                null,
+                'Thứ tự ở hai vùng rời nhau không phụ thuộc màu.',
+                'Mặt xa vẫn xuất hiện trong vùng ảnh riêng của nó.',
+              ],
+            },
+            {
+              q: 'Hai đa giác đục cắt nhau. Trong vùng ảnh chung, mỗi đa giác gần hơn ở một phần. Vì sao sắp xếp theo độ sâu trung bình có thể sai?',
+              a: ['Mặt ở gần thay đổi theo vị trí trên ảnh', 'Vì trung bình không thể tính cho đa giác', 'Vì mặt gần hơn phải được tô trước', 'Vì mọi mặt phẳng đều có cùng độ sâu trung bình'],
+              k: 0,
+              e: 'Ở hai vùng cần hai thứ tự ngược nhau. Có thể tách mặt hoặc thử độ sâu ở từng pixel.',
+              src: 'Bài 8 · tr. 50',
+              why: [
+                null,
+                'Có thể tính trung bình, nhưng nó làm mất thông tin theo vị trí.',
+                'Trong cách ghi đè của họa sĩ, mặt gần phải tô sau tại vùng nó che mặt kia.',
+                'Hai mặt có thể có giá trị trung bình rất khác nhau.',
+              ],
+            },
+            {
+              q: 'Khi A che B, B che C và C che A ở ba vùng khác nhau, biện pháp nào có thể phá vòng ràng buộc trong thuật toán họa sĩ?',
+              a: ['Tăng độ sâu màu của bộ đệm', 'Chia đa giác thích hợp thành các mảnh rồi sắp xếp lại', 'Đảo ngược toàn bộ danh sách một lần', 'Chỉ đổi tên ba đa giác'],
+              k: 1,
+              e: 'Mỗi mảnh có thể nhận thứ tự riêng để loại chu trình che khuất.',
+              src: 'Bài 8 · tr. 50',
+              why: [
+                'Nhiều mức màu hơn không loại chu trình hình học.',
+                null,
+                'Một thứ tự tuyến tính bất kỳ vẫn vi phạm ít nhất một quan hệ khi giữ nguyên ba mặt.',
+                'Quan hệ che khuất không phụ thuộc nhãn.',
+              ],
+            },
+            {
+              q: 'Một cảnh có nhiều lớp đục phủ kín cùng vùng ảnh. Nhược điểm nào của thuật toán họa sĩ biểu hiện rõ nhất?',
+              a: ['Mất mọi thông tin màu vì phải dùng ảnh xám', 'Bắt buộc cấp một cây BSP riêng cho mỗi pixel', 'Không vẽ được nhiều lớp song song', 'Tốn công tô nhiều lần những vùng sau đó bị che'],
+              k: 3,
+              e: 'Các lớp xa được vẽ trước rồi bị các lớp gần ghi đè trên cùng pixel.',
+              src: 'Bài 8 · tr. 49–50',
+              why: [
+                'Việc sắp thứ tự không giới hạn số kênh màu.',
+                'Cây BSP không phải cấu trúc bắt buộc của thuật toán họa sĩ.',
+                'Các lớp song song có thứ tự rõ ràng vẫn có thể vẽ đúng.',
+                null,
+              ],
+            },
+            {
+              q: 'Z-buffer và bộ đệm màu đảm nhiệm hai việc khác nhau nào?',
+              a: ['Lưu hai bản màu trước và sau khi làm tươi', 'Lưu pháp tuyến mặt và hướng nguồn sáng', 'Độ sâu gần nhất và màu của mảnh tương ứng', 'Lưu thứ tự toàn bộ đa giác và thứ tự toàn bộ đỉnh'],
+              k: 2,
+              e: 'Phép thử đọc độ sâu. Khi mảnh mới thắng, cả độ sâu và màu được cập nhật.',
+              src: 'Bài 8 · tr. 51–52',
+              why: [
+                'Đó là cách hiểu về hai bộ đệm hình, không phải bộ đệm độ sâu.',
+                'Các đại lượng đó liên quan đến hướng và chiếu sáng, không phải hai bộ đệm đang hỏi.',
+                null,
+                'Z-buffer được đánh địa chỉ theo vị trí ảnh, không theo danh sách đỉnh.',
+              ],
+            },
+            {
+              q: 'Khi z tăng theo khoảng cách tới mắt và chỉ chấp nhận z \u003c Z, vì sao phải khởi tạo Z xa hơn mọi mảnh hợp lệ?',
+              a: ['Để tránh lưu độ sâu sau khi vẽ', 'Để mảnh hợp lệ đầu tiên ở mỗi pixel vượt qua phép thử', 'Để mọi mảnh có cùng z đều được ghi', 'Để mặt xa nhất được ưu tiên suốt quá trình'],
+              k: 1,
+              e: 'Mọi độ sâu hợp lệ phải nhỏ hơn giá trị ban đầu khi dùng so sánh nghiêm ngặt.',
+              src: 'Bài 8 · tr. 51–52',
+              why: [
+                'Cần lưu giá trị thắng để so với các mảnh tiếp theo.',
+                null,
+                'Dấu \u003c loại trường hợp bằng nhau.',
+                'Sau bước đầu, mảnh gần hơn vẫn có thể thay thế giá trị cũ.',
+              ],
+            },
+            {
+              q: 'Hai mảnh đục khác màu có cùng độ sâu nhỏ nhất tại một pixel. Nếu chỉ cập nhật khi z \u003c Z, điều gì xảy ra khi đổi thứ tự vẽ hai mảnh?',
+              a: ['Mảnh đến sau luôn thắng', 'Cả hai mảnh đều bị loại ngay từ đầu', 'Màu cuối luôn là trung bình hai màu', 'Màu có thể đổi vì mảnh đến trước được giữ'],
+              k: 3,
+              e: 'Mảnh thứ hai hòa độ sâu nên không qua phép thử nghiêm ngặt.',
+              src: 'Bài 8 · tr. 52',
+              why: [
+                'Quy tắc này sẽ đúng với phép thử cho phép bằng trong tình huống đã nêu.',
+                'Mảnh đầu vẫn qua được nếu giá trị khởi tạo đủ xa.',
+                'Phép thử độ sâu không thực hiện pha màu.',
+                null,
+              ],
+            },
+            {
+              q: 'Với mặt đục có độ sâu khác nhau tại từng pixel, vì sao Z-buffer cho phép vẽ các đối tượng theo thứ tự tùy ý?',
+              a: ['Vì Z-buffer tự sắp xếp toàn bộ đa giác trước khi vẽ', 'Mỗi lần cập nhật giữ độ sâu gần nhất trong các mảnh đã xét', 'Vì mọi mặt bị che đã được lọc mặt sau loại bỏ', 'Vì mảnh cuối cùng luôn gần nhất'],
+              k: 1,
+              e: 'Khi không có hòa, kết quả gần nhất của cả tập không phụ thuộc thứ tự duyệt.',
+              src: 'Bài 8 · tr. 51–52',
+              why: [
+                'Chỉ cần so sánh một mảnh với giá trị tại vị trí tương ứng.',
+                null,
+                'Các mặt trước vẫn có thể che nhau.',
+                'Thứ tự đưa vào không phản ánh độ sâu.',
+              ],
+            },
+            {
+              q: 'Chi phí bộ nhớ đặc trưng của Z-buffer phụ thuộc trực tiếp vào yếu tố nào khi mỗi pixel có một mẫu độ sâu?',
+              a: ['Số pixel và số bit dành cho mỗi mẫu độ sâu', 'Số mức sáng của nguồn sáng', 'Số nút của cây BSP', 'Chỉ số lượng đa giác trong mô hình'],
+              k: 0,
+              e: 'Cần dành chỗ cho một giá trị độ sâu ở từng vị trí ảnh.',
+              src: 'Bài 8 · tr. 52',
+              why: [
+                null,
+                'Độ sáng không quyết định số vị trí lưu z.',
+                'Z-buffer hoạt động độc lập với việc có dựng cây BSP hay không.',
+                'Cùng một lưới ảnh có thể dùng cùng bộ đệm cho nhiều số lượng đa giác khác nhau.',
+              ],
+            },
+            {
+              q: 'Trong BSP, yếu tố nào quy định nửa không gian trước của một mặt phân chia có hướng?',
+              a: ['Thứ tự vẽ khung hình trước', 'Màu của đa giác gốc', 'Hướng pháp tuyến của mặt phân chia', 'Vị trí hiện tại của mắt'],
+              k: 2,
+              e: 'Với điểm A trên mặt, điểm X thuộc phía trước khi N·(X − A) dương theo quy ước pháp tuyến.',
+              src: 'Bài 8 · tr. 53',
+              why: [
+                'Phân loại dựa vào hình học, không dựa vào lịch sử hiển thị.',
+                'Màu không xác định phương trình mặt phẳng.',
+                null,
+                'Mắt quyết định cách duyệt, còn nhãn trước và sau gắn với mặt có hướng.',
+              ],
+            },
+            {
+              q: 'Trong lát cắt 2D của BSP, hai đầu một đoạn có giá trị khác 0 và trái dấu khi thế vào phương trình đường chia. Cần làm gì?',
+              a: ['Sao chép nguyên đoạn vào cả hai nhánh', 'Xếp đoạn vào nhóm đồng phẳng', 'Đưa nguyên đoạn vào phía chứa đầu thứ nhất', 'Tách đoạn tại giao điểm và đưa từng mảnh vào phía tương ứng'],
+              k: 3,
+              e: 'Giá trị biến thiên tuyến tính dọc đoạn nên giao điểm nằm trong đoạn.',
+              src: 'Bài 8 · tr. 53–56',
+              why: [
+                'Mỗi nhánh chỉ nên nhận phần thuộc nó, tránh lặp toàn bộ hình học.',
+                'Đồng phẳng đòi hỏi cả hai giá trị đều bằng 0 trong lát cắt.',
+                'Làm vậy sẽ xếp sai phần ở phía đầu kia.',
+                null,
+              ],
+            },
+            {
+              q: 'Duyệt BSP từ xa đến gần. Nếu mắt ở phía sau mặt nút hiện tại, thứ tự đúng là gì?',
+              a: ['Nhánh sau, mặt nút, nhánh trước', 'Nhánh trước, nhánh sau, mặt nút', 'Nhánh trước, mặt nút, nhánh sau', 'Mặt nút, nhánh trước, nhánh sau'],
+              k: 2,
+              e: 'Nhánh trước nằm khác phía mắt nên vẽ trước. Nhánh sau cùng phía mắt nên vẽ cuối.',
+              src: 'Bài 8 · tr. 57–58',
+              why: [
+                'Đây là thứ tự xa đến gần khi mắt ở phía trước.',
+                'Vẽ mặt nút cuối có thể che sai phần thuộc nhánh gần.',
+                null,
+                'Vẽ mặt nút quá sớm có thể để nhánh xa ghi đè lên nó.',
+              ],
+            },
+            {
+              q: 'Cảnh tĩnh được quan sát từ nhiều vị trí. Vì sao BSP hữu ích trong trường hợp này?',
+              a: ['Không cần xác định phía của mắt khi duyệt', 'Mỗi lần đổi mắt chỉ cần đổi màu nút gốc', 'Mắt di chuyển nhưng thứ tự hiển thị luôn giữ nguyên', 'Có thể tái sử dụng cây và đổi thứ tự duyệt theo mắt'],
+              k: 3,
+              e: 'Hình học không đổi nên chi phí xây cây được chia sẻ qua nhiều lần quan sát.',
+              src: 'Bài 8 · tr. 57–59',
+              why: [
+                'Phía mắt là căn cứ chọn nhánh xa và gần.',
+                'Màu không điều chỉnh quan hệ che khuất.',
+                'Mắt qua mặt phân chia có thể đảo thứ tự hai nhánh.',
+                null,
+              ],
+            },
+            {
+              q: 'Khi chọn mặt chia để xây BSP, vì sao cần cân nhắc cả độ cân bằng lẫn số đa giác bị cắt?',
+              a: ['Cây cân bằng bảo đảm không có đa giác bị cắt', 'Mọi cách chọn gốc đều tạo cây giống nhau', 'Cây quá lệch làm tăng độ sâu, cắt nhiều làm tăng số mảnh xử lý', 'Cắt càng nhiều thì bộ nhớ luôn càng giảm'],
+              k: 2,
+              e: 'Mặt chia tốt giúp hạn chế cả nhánh quá sâu lẫn chi phí tạo và lưu mảnh.',
+              src: 'Bài 8 · tr. 53, 59',
+              why: [
+                'Chia đều số lượng không loại được giao nhau với mặt chia.',
+                'Mặt chia đầu tiên ảnh hưởng cả phân nhóm và giao cắt.',
+                null,
+                'Các mảnh mới thường làm tăng số phần tử cần lưu.',
+              ],
+            },
+          ],
+          // Đề 20 · Lý thuyết · Tổng hợp
+          [
+            {
+              q: 'Một người tăng số bit màu trên mỗi pixel và kỳ vọng đường xiên hết răng cưa. Vì sao kết quả có thể không như mong muốn?',
+              a: ['Càng nhiều màu thì pixel càng lớn', 'Răng cưa chỉ xuất hiện ở ảnh đen trắng', 'Lưới vị trí lấy mẫu vẫn giữ nguyên', 'Độ sâu màu quyết định số hàng của ảnh'],
+              k: 2,
+              e: 'Thêm bit tăng số mức màu biểu diễn được. Muốn làm mịn cạnh còn cần xử lý cách lấy mẫu hoặc độ phủ pixel.',
+              src: 'Bài 1 · tr. 22, 48–51',
+              why: [
+                'Kích thước vật lý của pixel không do số bit lưu màu quyết định.',
+                'Bất kỳ ảnh raster nào lấy mẫu cạnh thô đều có thể có răng cưa.',
+                null,
+                'Số hàng thuộc độ phân giải không gian.',
+              ],
+            },
+            {
+              q: 'Một pixel RGB trực tiếp có ba kênh được đặt cùng mức và tăng đồng thời từ thấp đến cao. Trên màn hình RGB lý tưởng, điều gì xảy ra?',
+              a: ['Màu đi dọc thang xám từ tối đến sáng', 'Màu lần lượt chuyển qua đỏ, lục và lam', 'Màu chỉ phụ thuộc kênh có địa chỉ lưu đầu tiên', 'Màu luôn là đen vì ba kênh triệt tiêu nhau'],
+              k: 0,
+              e: 'Ba kênh cân bằng không thiên về một sắc riêng. Tăng cả ba làm tăng độ sáng.',
+              src: 'Bài 1 · tr. 25–26, 49',
+              why: [
+                null,
+                'Muốn nghiêng về từng màu phải thay đổi tỉ lệ giữa các kênh.',
+                'Cả ba giá trị cùng tham gia tạo màu.',
+                'Màn hình phối ánh sáng theo nguyên lý cộng.',
+              ],
+            },
+            {
+              q: 'Một màn hình được quảng cáo dùng đèn LED làm đèn nền sau lớp tinh thể lỏng. Phân loại nào phù hợp nhất?',
+              a: ['CRT ba súng electron', 'Plasma dùng ô khí', 'LCD dùng đèn nền LED', 'OLED tự phát sáng'],
+              k: 2,
+              e: 'Lớp tinh thể lỏng điều tiết nguồn sáng phía sau nên đây vẫn là LCD.',
+              src: 'Bài 1 · tr. 27–31, 33–36',
+              why: [
+                'CRT điều khiển chùm electron thay vì lớp tinh thể lỏng.',
+                'Plasma dùng tia tử ngoại từ khí để kích thích phosphor.',
+                null,
+                'Điểm ảnh hữu cơ tự phát sáng không cần đèn nền chung như mô tả.',
+              ],
+            },
+            {
+              q: 'Ảnh chỉ số cần đổi màu riêng chiếc áo. Áo và nền đang dùng chung một mục trong bảng màu. Cách nào tránh đổi cả nền?',
+              a: ['Dành mục màu riêng cho áo rồi cập nhật chỉ số của các pixel áo', 'Thêm một mục mới mà không đổi chỉ số pixel', 'Chỉ sửa giá trị của mục dùng chung', 'Chỉ thay kích thước cửa sổ hiển thị'],
+              k: 0,
+              e: 'Tách chỉ số giúp áo và nền có thể nhận hai màu độc lập.',
+              src: 'Bài 1 · tr. 49–51',
+              why: [
+                null,
+                'Chưa có điểm nào của áo trỏ đến mục mới.',
+                'Mọi pixel trỏ đến mục đó đều chịu ảnh hưởng.',
+                'Đổi kích thước không tách quan hệ dùng chung chỉ số.',
+              ],
+            },
+            {
+              q: 'Khi đọc mã cũ thấy hai cách hỏi chế độ video hiện hành, cặp nào khớp với hai phần trong slide?',
+              a: ['BIOS thường dùng AH = 00h, VESA dùng 03h', 'BIOS thường dùng AH = 0Fh, VESA dùng 01h', 'BIOS thường dùng AH = 00h, VESA dùng 02h', 'BIOS thường dùng AH = 0Fh, VESA dùng chức năng con 03h'],
+              k: 3,
+              e: 'Ví dụ BIOS thường trả mã trong AL. Bảng VESA liệt kê 03h để lấy chế độ SVGA hiện hành.',
+              src: 'Bài 1 · tr. 53, 56–57',
+              why: [
+                '03h đúng phía VESA nhưng AH = 00h dùng để đặt chế độ thường.',
+                '01h lấy thông tin về một chế độ được chỉ định, không hỏi chế độ hiện hành.',
+                'Đây là các thao tác đặt chế độ.',
+                null,
+              ],
+            },
+            {
+              q: 'DDA tổng quát đang vẽ đúng từ A đến B. Nếu đảo hai đầu mút, điều gì xảy ra với số bước và hai lượng tăng tọa độ thực?',
+              a: ['Chỉ cần đổi điểm đầu và giữ nguyên hai lượng tăng', 'Số bước giữ nguyên, cả hai lượng tăng đổi dấu', 'Chỉ lượng tăng của trục chính đổi dấu', 'Số bước cũng phải âm'],
+              k: 1,
+              e: 'Số bước dựa trên trị tuyệt đối. Đảo đầu mút làm đổi dấu các hiệu tọa độ, thành phần bằng 0 vẫn bằng 0.',
+              src: 'Bài 3 · tr. 13–15, 27',
+              why: [
+                'Giữ hướng cũ sẽ tiếp tục đi xa điểm đích mới.',
+                null,
+                'Hiệu tọa độ của cả hai trục đều đảo khi đổi hai đầu.',
+                'Số bước là số lần lặp nên không âm.',
+              ],
+            },
+            {
+              q: 'Khi so sánh DDA cơ bản với Bresenham trên lưới nguyên, phát biểu nào thận trọng và chính xác nhất?',
+              a: ['DDA luôn cho ảnh sai dù tọa độ biểu diễn chính xác', 'DDA bắt buộc thực hiện phép chia trong mọi lần lặp', 'Bresenham loại bỏ hoàn toàn răng cưa', 'Bresenham tránh tích lũy tọa độ thực bằng biến quyết định nguyên'],
+              k: 3,
+              e: 'Có thể cập nhật bằng các số gia nguyên tính trước mà không cộng độ dốc thực sau mỗi bước.',
+              src: 'Bài 3 · tr. 13–21',
+              why: [
+                'Nhiều đoạn cho cùng kết quả với Bresenham khi áp dụng cùng quy tắc hòa.',
+                'Lượng tăng có thể tính một lần trước vòng lặp.',
+                'Chọn một pixel mỗi bước vẫn là lấy mẫu rời rạc.',
+                null,
+              ],
+            },
+            {
+              q: 'Hai cách vẽ cùng đoạn cho kết quả khác nhau duy nhất tại các cột mà đường lý tưởng đi đúng giữa hai hàng. Nên kiểm tra gì trước?',
+              a: ['Cách xử lý khi tham số quyết định bằng 0', 'Tần số làm tươi màn hình', 'Thứ tự các kênh RGB', 'Màu của bộ đệm nền'],
+              k: 0,
+              e: 'Khi hòa, hai tâm cách đều đường lý tưởng. Nếu quy tắc chọn khi hòa khác nhau, dãy pixel cũng có thể khác.',
+              src: 'Bài 3 · tr. 18–25',
+              why: [
+                null,
+                'Làm tươi chỉ hiển thị lại dữ liệu đã tạo.',
+                'Đổi kênh thay màu, không chọn lại hàng.',
+                'Màu nền không thay đổi tọa độ pixel được thuật toán chọn.',
+              ],
+            },
+            {
+              q: 'Khi Midpoint đi theo chiều y tăng trên một đoạn dốc sang trái, hai điểm ứng viên nằm ở đâu so với pixel hiện tại?',
+              a: ['Một điểm ở hàng trên và một ở hàng dưới', 'Cùng cột bên trái, một điểm ngang và một điểm chếch lên', 'Cùng hàng kế tiếp, một điểm thẳng lên và một điểm chếch trái', 'Cùng hàng kế tiếp, một điểm thẳng lên và một điểm chếch phải'],
+              k: 2,
+              e: 'Trục chính y tăng một đơn vị. Trục phụ x giữ nguyên hoặc giảm một.',
+              src: 'Bài 3 · tr. 22–27',
+              why: [
+                'Cả hai ứng viên đều cần tiến theo chiều y tăng.',
+                'Cách này bắt x thay đổi mỗi lần, trái với việc chọn y làm trục chính.',
+                null,
+                'Đường đang đi sang trái nên x không tăng.',
+              ],
+            },
+            {
+              q: 'Muốn thêm nét đứt vào thuật toán vẽ đoạn liên tục mà vẫn giữ đúng quỹ đạo, khi gặp vị trí trống của mẫu cần làm gì?',
+              a: ['Chỉ tăng x mà không cập nhật tham số quyết định', 'Vẫn bước và cập nhật như thường, chỉ bỏ tô', 'Đặt lại tham số quyết định về giá trị đầu', 'Giữ nguyên cả tọa độ và vị trí mẫu'],
+              k: 1,
+              e: 'Khoảng trống cũng chiếm một bước trên đường. Chỉ việc ghi pixel bị bỏ qua.',
+              src: 'Bài 3 · tr. 8, 26–27',
+              why: [
+                'Vị trí kế tiếp có thể lệch khỏi quỹ đạo, đặc biệt ở bước chéo.',
+                null,
+                'Làm vậy xóa trạng thái đã tích lũy trên đoạn.',
+                'Vòng lặp có thể mắc kẹt ở cùng vị trí trống.',
+              ],
+            },
+            {
+              q: 'Một lập trình viên lưu mọi hướng chuyển động dưới dạng (vx, vy, 1)ᵀ rồi nhân với ma trận tịnh tiến. Lỗi hình học nào có thể xuất hiện?',
+              a: ['Các hướng chỉ bị quay một góc cố định', 'Các hướng luôn giữ nguyên vì chỉ có hai tọa độ đầu quan trọng', 'Hướng bị dịch như một điểm', 'Mọi hướng bị biến thành vectơ 0'],
+              k: 2,
+              e: 'Thành phần w = 1 kích hoạt phần dịch. Vectơ chỉ phương cần w = 0 để không nhận phần đó.',
+              src: 'Bài 5 · tr. 12–17',
+              why: [
+                'Ma trận tịnh tiến không thực hiện phép quay này.',
+                'Tọa độ thứ ba quyết định có cộng phần dịch hay không.',
+                null,
+                'Cộng một vectơ cố định không triệt tiêu được mọi hướng.',
+              ],
+            },
+            {
+              q: 'Hai thao tác tịnh tiến theo các vectơ khác nhau được đổi chỗ. Vì sao vị trí cuối vẫn giống nhau?',
+              a: ['Vì tịnh tiến không làm thay đổi vị trí điểm', 'Hai vectơ dịch cộng với nhau và phép cộng vectơ có tính giao hoán', 'Hai phép dịch khác nhau luôn triệt tiêu', 'Mọi cặp phép affine đều đổi chỗ được'],
+              k: 1,
+              e: 'Điểm cuối là P + u + v nên đổi u và v không ảnh hưởng kết quả.',
+              src: 'Bài 5 · tr. 18–22',
+              why: [
+                'Tịnh tiến khác 0 làm điểm thay đổi vị trí.',
+                null,
+                'Chúng chỉ triệt tiêu nếu hai vectơ đối nhau.',
+                'Quay và tịnh tiến nói chung không đổi chỗ được.',
+              ],
+            },
+            {
+              q: 'Một đường tròn được biến đổi thành elip có hai bán trục khác nhau. Trong các thao tác sau, thao tác nào có thể gây ra kết quả đó?',
+              a: ['Phản xạ qua một đường không đi qua tâm', 'Phóng to đều quanh một điểm trên đường tròn', 'Quay quanh một điểm ngoài đường tròn', 'Co giãn theo hai trục với hai hệ số dương khác nhau'],
+              k: 3,
+              e: 'Hai đường kính vuông góc theo các trục nhận hai tỉ lệ khác nhau nên đường tròn trở thành elip.',
+              src: 'Bài 5 · tr. 19–24',
+              why: [
+                'Phản xạ giữ nguyên khoảng cách từ các điểm ảnh đến tâm mới.',
+                'Hệ số như nhau theo mọi hướng vẫn tạo đường tròn.',
+                'Phép quay dời tâm nhưng bảo toàn bán kính.',
+                null,
+              ],
+            },
+            {
+              q: 'Muốn quay một vật quanh tâm riêng rồi chuyển vật sang vị trí mới. Vì sao dịch vật trước rồi quay quanh tâm cũ thường cho kết quả khác?',
+              a: ['Quay trước làm thay đổi kích thước vật', 'Mọi phép quay đều làm mất tọa độ tâm', 'Tịnh tiến trước làm thay đổi góc quay đã nhập', 'Vectơ dịch cũng bị quay quanh tâm cũ'],
+              k: 3,
+              e: 'Khi dịch trước, phần dịch chịu tác động của phép quay. Dịch sau giữ nguyên hướng dịch đã chọn.',
+              src: 'Bài 5 · tr. 18–22',
+              why: [
+                'Phép quay bảo toàn khoảng cách.',
+                'Tâm quay là điểm cố định của phép quay đó.',
+                'Góc quay giữ nguyên. Vị trí tương đối với tâm đã thay đổi.',
+                null,
+              ],
+            },
+            {
+              q: 'Cho hai phép đối xứng liên tiếp qua đúng cùng một đường. Kết quả có đặc tính nào?',
+              a: ['Chỉ điểm trên trục trở về chỗ cũ', 'Mọi điểm trở về vị trí ban đầu', 'Hình bị quay nửa vòng', 'Hình dịch đi hai lần khoảng cách đến trục'],
+              k: 1,
+              e: 'Phản xạ là nghịch đảo của chính nó. Đổi phía hai lần qua cùng trục khôi phục điểm.',
+              src: 'Bài 5 · tr. 18, 25',
+              why: [
+                'Điểm ngoài trục cũng được phản xạ trở lại ở lần thứ hai.',
+                null,
+                'Quay nửa vòng xảy ra khi hai trục phản xạ vuông góc, không phải trùng nhau.',
+                'Độ dịch lần thứ hai ngược với lần thứ nhất nên tổng bằng 0.',
+              ],
+            },
+            {
+              q: 'Một tam giác có pháp tuyến khác 0 và vectơ từ mặt đến mắt cũng khác 0. Tích vô hướng bằng 0 cho biết điều gì về hình học?',
+              a: ['Mắt nhìn vuông góc trực diện vào mặt', 'Tam giác chắc chắn bị suy biến', 'Mặt chắc chắn ở xa nhất trong cảnh', 'Hướng nhìn song song với mặt phẳng, tức nhìn cạnh'],
+              k: 3,
+              e: 'Vectơ nhìn vuông góc pháp tuyến. Việc giữ hay loại trường hợp biên phụ thuộc quy ước đề.',
+              src: 'Bài 8 · tr. 43–48',
+              why: [
+                'Khi đó vectơ nhìn song song pháp tuyến, tích không bằng 0.',
+                'Pháp tuyến khác 0 đã loại trường hợp ba đỉnh thẳng hàng.',
+                'Góc giữa hai vectơ không cho biết thứ hạng độ sâu.',
+                null,
+              ],
+            },
+            {
+              q: 'Một cảnh có nhiều giao cắt, các mặt đều đục. Muốn tránh phải tìm một thứ tự xa gần chung cho toàn bộ đa giác, chọn cách nào?',
+              a: ['Chỉ loại các mặt quay lưng rồi vẽ tùy ý', 'Chỉ giữ mặt có diện tích chiếu lớn nhất', 'Dùng Z-buffer để so độ sâu tại từng pixel', 'Xếp tất cả mặt theo z của duy nhất một đỉnh'],
+              k: 2,
+              e: 'Mỗi vị trí tự giữ mảnh gần nhất, nên thứ tự có thể khác nhau giữa các vùng.',
+              src: 'Bài 8 · tr. 49–52',
+              why: [
+                'Nhiều mặt hướng về mắt vẫn có thể che nhau.',
+                'Diện tích không cho biết mặt nào ở phía trước.',
+                null,
+                'Đỉnh đó không biểu diễn được sự đổi độ sâu trên cả mặt.',
+              ],
+            },
+            {
+              q: 'Một hệ quy ước z càng lớn thì càng gần. Muốn giữ mảnh đến trước khi hòa, phải dùng cặp khởi tạo và phép thử nào?',
+              a: ['Khởi tạo nhỏ hơn mọi z hợp lệ, ghi khi z \u003e Z', 'Khởi tạo lớn hơn mọi z hợp lệ, ghi khi z \u003e Z', 'Khởi tạo nhỏ hơn mọi z hợp lệ, ghi khi z ≥ Z', 'Khởi tạo lớn hơn mọi z hợp lệ, ghi khi z \u003c Z'],
+              k: 0,
+              e: 'Mảnh gần hơn có z lớn hơn, còn dấu \u003e nghiêm ngặt giữ lại mảnh cũ khi hòa.',
+              src: 'Bài 8 · tr. 51–52',
+              why: [
+                null,
+                'Không mảnh hợp lệ nào vượt được giá trị ban đầu.',
+                'Dấu bằng sẽ cho mảnh đến sau ghi đè lúc hòa.',
+                'Cặp này giữ z nhỏ nhất, tức mảnh xa theo quy ước đề.',
+              ],
+            },
+            {
+              q: 'Trong lát cắt BSP, một đầu đoạn nằm trên đường chia, đầu còn lại ở phía sau. Khi chỉ tách đoạn cắt qua cả hai nửa không gian, xử lý nào đúng?',
+              a: ['Đưa cả đoạn vào nhánh sau', 'Xếp cả đoạn vào nhóm đồng phẳng', 'Tách thành hai mảnh đưa vào hai nhánh', 'Bỏ đoạn vì nó chạm đường chia'],
+              k: 0,
+              e: 'Phần trong của đoạn nằm trọn phía sau. Giao ở đầu mút không tạo mảnh có độ dài ở phía trước.',
+              src: 'Bài 8 · tr. 53–58',
+              why: [
+                null,
+                'Đầu thứ hai không nằm trên đường chia.',
+                'Mảnh phía trước sẽ chỉ là một điểm.',
+                'Chạm một đầu không làm mất phần đoạn ở phía sau.',
+              ],
+            },
+            {
+              q: 'Cảnh tĩnh dùng BSP. Mắt đi từ phía trước sang phía sau mặt gốc, không nằm trên mặt ở hai lần quan sát. Khi vẽ từ xa đến gần, điều gì phải đổi tại gốc?',
+              a: ['Phải chọn đa giác gần mắt nhất làm gốc mới', 'Thứ tự thăm hai nhánh quanh mặt gốc', 'Phải tách lại toàn bộ đa giác đã cắt', 'Phải đảo pháp tuyến của mọi mặt trong cảnh'],
+              k: 1,
+              e: 'Nhánh khác phía mắt luôn được thăm trước. Đổi phía mắt làm nhánh xa và gần đổi vai trò.',
+              src: 'Bài 8 · tr. 53–59',
+              why: [
+                'Vị trí mắt chi phối thứ tự duyệt, không buộc đổi gốc.',
+                null,
+                'Hình học và các mặt chia đều giữ nguyên nên có thể dùng lại cây.',
+                'Pháp tuyến gắn với hình học, không phụ thuộc vị trí mắt.',
               ],
             },
           ],
