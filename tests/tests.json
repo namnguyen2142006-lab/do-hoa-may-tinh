@@ -82,19 +82,24 @@
     "name": "Theory sets and direct links",
     "viewport": "mobile",
     "covers": [
-      "theory labels on exams 16 to 20",
+      "theory labels on exams 16 to 21",
       "direct exam links",
       "theory answer explanations and references",
       "retaining progress across practice and theory",
-      "topic summaries and retries"
+      "topic summaries and retries",
+      "Word quiz in six sections",
+      "negative prompts and original answer key",
+      "direct link to exam 21 and reload"
     ],
     "description": "A student can open the new theory section directly, review answers and come back to earlier work.",
     "steps": [
       "Open Đề 1, select D on Câu 1. Then open the same site with #de-16 at the end of the URL.",
-      "Check that Đề 16 through 20 are labeled Lý thuyết. Pick A on Câu 1 of Đề 16. Reload and inspect the answer feedback and the page reference.",
+      "Check that Đề 16 through 21 are labeled Lý thuyết. Pick A on Câu 1 of Đề 16. Reload and inspect the answer feedback and the page reference.",
       "Open Đề 20. Answer C A C A D B D A C B C B D D B D C A A A in order. Click Xem kết quả and check the four section scores.",
-      "Click Luyện 1 câu sai. Choose B, return to the original exam, then visit Đề 16 and Đề 1."
+      "Click Luyện 1 câu sai. Choose B, return to the original exam, then visit Đề 16 and Đề 1.",
+      "Open #de-21. Check the 20–25 minute suggestion. Answer B C C B D B A B B D C B C B D B C A B C in order. Inspect the explanations for the LCD question and the false statements on questions 5 and 17.",
+      "Open Xem kết quả, refresh, then check Đề 20 and Đề 1 again."
     ],
-    "expected": "On Đề 16 the page opens on the bridge question. A is marked wrong, B correct, with explanations for A–D and a Bài 1 reference. Đề 20 shows 19/20, with one mistake in Khử mặt khuất. The retry shows B as correct. The original scores and answered questions in Đề 1 and 16 are preserved."
+    "expected": "On Đề 16 the page opens on the bridge question. A is marked wrong, B correct, with explanations for A–D and a Bài 1 reference. Đề 20 shows 19/20, with one mistake in Khử mặt khuất. The retry shows B as correct. The original scores and answered questions in Đề 1 and 16 are preserved. Exam 21 shows four explanations per answer. Câu 2 explains the LCD terminology. Câu 5 and 17 ask for the false statement. The perfect score persists with section totals 3/3, 2/2, 6/6, 3/3, 3/3, 3/3. Earlier answers remain unchanged."
   }
 ]

@@ -2,10 +2,10 @@
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
-    <title>Đồ họa máy tính · 20 đề ôn kiểm tra số 1</title>
+    <title>Đồ họa máy tính · 21 đề ôn kiểm tra số 1</title>
     <meta
       name="description"
-      content="20 đề Đồ họa máy tính gồm 15 đề luyện tập và 5 đề lý thuyết. Mỗi đề có 20 câu, chấm ngay và giải thích đủ bốn phương án."
+      content="21 đề Đồ họa máy tính gồm 15 đề luyện tập và 6 đề lý thuyết. Mỗi đề có 20 câu, chấm ngay và giải thích đủ bốn phương án."
     />
     <meta name="robots" content="noindex,nofollow,noarchive" />
     <meta name="referrer" content="no-referrer" />
@@ -727,8 +727,23 @@
         margin-bottom: 7px;
       }
       #dhmt-lab .examTabs.theory {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         margin-top: 0;
+      }
+      @container (min-width: 520px) {
+        #dhmt-lab .examTabs.theory {
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+        }
+      }
+      #dhmt-lab .theory .subject {
+        white-space: normal;
+      }
+      #dhmt-lab .negativePrompt {
+        color: var(--r);
+        font-weight: 750;
+      }
+      #dhmt-lab .split strong {
+        white-space: nowrap;
       }
       #dhmt-lab .theory button {
         flex-direction: column;
@@ -747,7 +762,7 @@
       #dhmt-lab .theory .subject {
         display: none;
       }
-      @container (min-width: 740px) {
+      @container (min-width: 935px) {
         #dhmt-lab .theory button {
           display: grid;
           grid-template-columns: auto auto;
@@ -825,7 +840,7 @@
     <main
       lang="vi"
       id="dhmt-lab"
-      aria-label="Luyện 20 đề Đồ họa máy tính"
+      aria-label="Luyện 21 đề Đồ họa máy tính"
     ></main>
     <noscript>Hãy bật JavaScript để chọn đáp án và lưu bài.</noscript>
     <script>
@@ -1292,9 +1307,10 @@
         }
         const theoryStart = 15;
         const group = (t, i) =>
-          t < 10 || t >= theoryStart
+          bank[t][i].section ??
+          (t < 10 || t >= theoryStart
             ? Math.floor(i / 5)
-            : i < 6 ? 0 : i < 11 ? 1 : i < 16 ? 2 : 3;
+            : i < 6 ? 0 : i < 11 ? 1 : i < 16 ? 2 : 3);
         const root = document.getElementById('dhmt-lab');
         const standardLabels = [
           'Lý thuyết Bài 1',
@@ -1323,6 +1339,7 @@
           'Biến đổi 2D',
           'Khử mặt khuất',
           'Tổng hợp',
+          'Tổng hợp 6 phần',
         ];
         const theorySections = [
           ['Hệ đồ họa và ứng dụng', 'Công nghệ hiển thị', 'Máy in và bộ nhớ video', 'Màu và VESA BIOS'],
@@ -1330,8 +1347,16 @@
           ['Ma trận và tính chất hình học', 'Tọa độ thuần nhất', 'Biến đổi gộp', 'Tính chất và trường hợp đặc biệt'],
           ['Phân loại và lọc mặt sau', 'Thuật toán họa sĩ', 'Z-buffer', 'Cây BSP'],
           ['Tổng quan đồ họa', 'Vẽ đường thẳng', 'Biến đổi 2D', 'Khử mặt khuất'],
+          [
+            'Tổng quan và công nghệ hiển thị',
+            'Màu sắc và phối màu',
+            'Vẽ cơ sở, cắt xén và tô màu',
+            'Biến đổi 2D, 3D và phép chiếu',
+            'Khử mặt khuất',
+            'Chiếu sáng và tạo bóng',
+          ],
         ];
-        // Keep the original key so the first 15 exams retain answers, notes and retries.
+        // Preserve existing answers, notes and retry sessions as exams are appended.
         const key = 'dhmt.kt1.luyen15.browser.v1';
         const letters = 'ABCD',
           esc = v =>
@@ -1363,7 +1388,7 @@
             !raw ||
             raw.v !== 1 ||
             !Array.isArray(raw.sets) ||
-            (raw.sets.length !== theoryStart && raw.sets.length !== bank.length) ||
+            ![theoryStart, 20, bank.length].includes(raw.sets.length) ||
             !valid(raw.t, raw.sets.length)
           )
             return null;
@@ -1515,9 +1540,9 @@
           };
           const tabs = s.sets.map(tab);
           let html = `<div class="banner">${diagram}<div class="eyebrow">Đề ${String(t + 1).padStart(2, '0')} &nbsp; / &nbsp; ${retry ? 'Luyện lại · ' : ''}${title}</div><h2>Đồ họa máy tính</h2></div>
- <div class="localInfo"><strong>20 đề · 20 câu mỗi đề</strong><span data-save class="${localOK ? '' : 'no'}" role="status">${saveText()}</span></div>
+ <div class="localInfo"><strong>${t === 20 ? 'Đề 21 · 20 câu · Gợi ý 20–25 phút' : '21 đề · 20 câu mỗi đề'}</strong><span data-save class="${localOK ? '' : 'no'}" role="status">${saveText()}</span></div>
  <nav class="examTabs practice" aria-label="Đề luyện tập 1–15">${tabs.slice(0, theoryStart).join('')}</nav>
- <nav class="examTabs theory" aria-label="Đề lý thuyết 16–20">${tabs.slice(theoryStart).join('')}</nav>`;
+ <nav class="examTabs theory" aria-label="Đề lý thuyết 16–21">${tabs.slice(theoryStart).join('')}</nav>`;
           if (retry)
             html += `<div class="modebar"><strong>Luyện riêng câu sai</strong>${button('back', 'Về đề gốc', 'link')}</div>`;
           html += `<div class="meter"><div class="flex"><span><strong>${done}/${ids.length}</strong> đã làm</span><span class="ok">✓ ${good.length} đúng</span><span class="no">✕ ${bad.length} sai</span><strong>${retry ? open.length + ' còn lại' : fmt(good.length / 2) + '/10 điểm'}</strong></div><div class="track" role="progressbar" aria-label="Đã trả lời" aria-valuemin="0" aria-valuemax="${ids.length}" aria-valuenow="${done}"><div class="correctBar" style="width:${(100 * good.length) / ids.length}%"></div><div class="wrongBar" style="width:${(100 * bad.length) / ids.length}%"></div></div></div>`;
@@ -1547,7 +1572,11 @@
                     ));
             html += '</div>';
           } else {
-            html += `<div class="topic"><b>Câu ${at + 1}</b><span>${labels[group(t, at)]}</span>${q.src ? `<span class="tagSource">${esc(q.src)}</span>` : ''}</div><h3 id="dhmt-stem">${esc(q.q)}</h3>`;
+            const stem = q.findFalse
+              ? esc(q.q).replace('SAI', '<strong class="negativePrompt">SAI</strong>')
+              : esc(q.q);
+            const optionText = value => esc(value).replace(/k_d/g, 'k<sub>d</sub>');
+            html += `<div class="topic"><b>Câu ${at + 1}</b><span>${labels[group(t, at)]}</span>${q.src ? `<span class="tagSource">${esc(q.src)}</span>` : ''}</div><h3 id="dhmt-stem">${stem}</h3>`;
             html += figures(q, t, false);
             if (q.w)
               html += `<details class="sheet" ${base.notes[at] && !retry ? 'open' : ''}><summary>Nháp tự luận</summary><p>${esc(q.w)}</p><textarea aria-label="Ghi các bước tính" spellcheck="false" maxlength="215" placeholder="Ghi phép tính ở đây. Chỉ đáp án A–D được chấm điểm.">${esc(base.notes[at] || '')}</textarea></details>`;
@@ -1556,10 +1585,12 @@
               const yes = answered && j === q.k,
                 no = answered && chosen === j && !yes;
               let flag = yes ? 'good' : no ? 'bad' : '',
-                msg = yes ? 'Đáp án đúng' : no ? 'Bạn chọn sai' : '';
+                msg = yes
+                  ? (q.originalKey ? 'Đáp án theo đề gốc' : 'Đáp án đúng')
+                  : no ? 'Bạn chọn sai' : '';
               html += button(
                 'pick' + j,
-                `<span class="letter">${letters[j]}</span><span class="answerText">${esc(a)}</span>${yes || no ? `<span class="resultMark" aria-hidden="true">${yes ? '✓' : '✕'}</span>` : answered ? '' : '<span class="dot" aria-hidden="true"></span>'}`,
+                `<span class="letter">${letters[j]}</span><span class="answerText">${optionText(a)}</span>${yes || no ? `<span class="resultMark" aria-hidden="true">${yes ? '✓' : '✕'}</span>` : answered ? '' : '<span class="dot" aria-hidden="true"></span>'}`,
                 'choose ' + flag,
                 `aria-label="${letters[j]}. ${esc(a)}${msg ? ', ' + msg : ''}" aria-pressed="${chosen === j}"${answered ? ' disabled' : ''}`
               );
@@ -1582,7 +1613,7 @@
                 (picked ? '✕ Bạn chọn ' : '') +
                 letters[j] +
                 '. ' +
-                esc(q.a[j]) +
+                optionText(q.a[j]) +
                 '</strong><p>' +
                 esc(q.why[j]) +
                 '</p></div>';
@@ -1592,10 +1623,14 @@
                 '<div class="because right" data-option="' +
                 letters[q.k] +
                 '"><strong class="ok">' +
-                (ok ? '✓ Chính xác! ' : '✓ Đáp án đúng là ') +
+                (q.originalKey
+                  ? '✓ Đáp án theo đề gốc · '
+                  : q.findFalse
+                    ? '✓ Phát biểu sai cần chọn · '
+                    : ok ? '✓ Chính xác! ' : '✓ Đáp án đúng là ') +
                 letters[q.k] +
                 '. ' +
-                esc(q.a[q.k]) +
+                optionText(q.a[q.k]) +
                 '</strong><p>' +
                 esc(note ? q.e.slice(0, note.index) : q.e) +
                 '</p>' +
@@ -1603,9 +1638,11 @@
                 '</div>';
               const remaining = ok ? 'ba' : 'hai';
               html +=
-                '<div class="morewhy"><strong>Vì sao ' +
-                remaining +
-                ' phương án còn lại sai?</strong>' +
+                '<div class="morewhy"><strong>' +
+                (q.findFalse
+                  ? 'Vì sao không chọn ' + remaining + ' phát biểu còn lại?'
+                  : 'Vì sao ' + remaining + ' phương án còn lại sai?') +
+                '</strong>' +
                 other.map(j => oneWhy(j, false)).join('') +
                 '</div>';
               html +=
@@ -8319,6 +8356,394 @@
                 null,
                 'Hình học và các mặt chia đều giữ nguyên nên có thể dùng lại cây.',
                 'Pháp tuyến gắn với hình học, không phụ thuộc vị trí mắt.',
+              ],
+            },
+          ],
+          // Đề 21 · Lý thuyết tổng hợp 6 phần
+          [
+            {
+              q: 'Sự khác biệt cơ bản nhất giữa Đồ họa máy tính (Computer Graphics) và Xử lý ảnh (Image Processing) là gì?',
+              a: [
+                'Đồ họa máy tính nhận ảnh có sẵn để lọc nhiễu; Xử lý ảnh tạo ảnh từ mô tả hình học',
+                'Đồ họa máy tính tạo ảnh từ mô hình/dữ liệu hình học; Xử lý ảnh nhận đầu vào là ảnh có sẵn để cải thiện hoặc trích xuất thông tin',
+                'Đồ họa máy tính chỉ xử lý dữ liệu 3D; Xử lý ảnh chỉ xử lý ảnh đen trắng',
+                'Hai lĩnh vực hoàn toàn giống nhau về đầu vào và đầu ra',
+              ],
+              k: 1,
+              e: 'Điểm phân biệt trong câu này là dữ liệu đầu vào. Dựng ảnh bắt đầu từ mô hình, còn xử lý ảnh bắt đầu từ ảnh đã có, chẳng hạn để tăng độ tương phản.',
+              src: 'Đề Word · tr. 1',
+              section: 0,
+              why: [
+                'Hai vai trò đã bị đảo. Lọc nhiễu ảnh chụp là một tác vụ xử lý ảnh.',
+                null,
+                'Đồ họa cũng có mô hình 2D. Xử lý ảnh còn làm việc với ảnh màu.',
+                'Hai lĩnh vực có thể cùng cho ra ảnh, nhưng đầu vào và mục tiêu điển hình khác nhau.',
+              ],
+            },
+            {
+              q: 'Phát biểu nào sau đây ĐÚNG về nguyên lý hoạt động của các công nghệ màn hình?',
+              a: [
+                'Màn hình LCD sử dụng 3 súng bắn tia điện tử R, G, B qua mặt nạ kim loại (Shadow mask)',
+                'Màn hình Plasma tự phát sáng trực tiếp nhờ lớp dẫn hữu cơ nằm giữa Anode và Cathode',
+                'Ở màn hình LCD, tinh thể lỏng ở trạng thái kết tinh tự nhiên làm xoắn ánh sáng phân cực 90° cho đi qua; khi có điện trường thì hóa lỏng và chặn sáng',
+                'Màn hình OLED dùng trường điện từ kích thích ống chứa khí phát tia cực tím (UV) chiếu lên lớp phosphor',
+              ],
+              k: 2,
+              e: 'Đáp án gốc chọn C. Cụm “hóa lỏng” trong đề chưa chính xác. Với LCD TN thường trắng, lúc chưa đặt điện áp, lớp tinh thể lỏng xoay phân cực khoảng 90° để ánh sáng qua bộ phân cực thứ hai. Điện trường đủ mạnh làm các phân tử đổi hướng, giảm độ xoắn nên ánh sáng bị chặn.',
+              src: 'Đề Word · tr. 1',
+              section: 0,
+              originalKey: true,
+              why: [
+                'Ba súng electron và mặt nạ chắn tia thuộc CRT màu. LCD dùng tinh thể lỏng để điều tiết ánh sáng.',
+                'Vật liệu hữu cơ giữa hai điện cực là dấu hiệu của OLED. Plasma sử dụng các ô khí.',
+                null,
+                'Khí phát tia UV kích thích phosphor là cơ chế của Plasma. OLED dùng lớp hữu cơ phát sáng.',
+              ],
+            },
+            {
+              q: 'Ưu điểm nổi bật của cơ chế lưu màu Palette-based color (dùng bảng tra cứu màu CLUT) so với Direct color là gì?',
+              a: [
+                'Không cần sử dụng bộ nhớ Video RAM (Frame Buffer)',
+                'Luôn hiển thị nhiều màu hơn chuẩn True Color 24-bit',
+                'Tiết kiệm bộ nhớ và đổi màu hàng loạt rất nhanh bằng cách cập nhật bảng CLUT mà không cần ghi lại từng pixel',
+                'Loại bỏ hoàn toàn hiện tượng răng cưa (Aliasing)',
+              ],
+              k: 2,
+              e: 'Khi chỉ số ngắn hơn mã màu trực tiếp, ảnh đủ lớn có thể tiết kiệm bộ nhớ. Sửa một mục CLUT đổi đồng thời màu của các pixel cùng trỏ tới mục đó.',
+              src: 'Đề Word · tr. 1',
+              section: 0,
+              why: [
+                'Bộ đệm vẫn cần lưu chỉ số màu của từng pixel.',
+                'Số màu khả dụng bị giới hạn bởi số mục bảng tra. Chẳng hạn chỉ số 8 bit chọn được 256 mục.',
+                null,
+                'Răng cưa liên quan tới cách lấy mẫu trên lưới. Đổi cách lưu màu không tự làm mịn biên.',
+              ],
+            },
+            {
+              q: 'Ánh sáng nhìn thấy đối với mắt người nằm trong khoảng bước sóng nào?',
+              a: [
+                '100 – 400 nm',
+                '400 – 700 nm',
+                '700 – 1000 nm',
+                '200 – 500 nm',
+              ],
+              k: 1,
+              e: 'Khoảng 400–700 nm là giá trị gần đúng thường dùng, từ vùng tím đến vùng đỏ. Giới hạn cảm nhận thực tế không phải hai mốc tuyệt đối.',
+              src: 'Đề Word · tr. 1',
+              section: 1,
+              why: [
+                'Phần lớn khoảng này thuộc vùng tử ngoại, thiếu gần như toàn bộ vùng nhìn thấy.',
+                null,
+                'Khoảng này chủ yếu kéo từ biên đỏ sang hồng ngoại, bỏ mất phần lớn phổ nhìn thấy.',
+                'Khoảng này có cả tử ngoại và chỉ một phần phổ nhìn thấy, bỏ sót vùng vàng và đỏ.',
+              ],
+            },
+            {
+              q: 'Phát biểu nào sau đây SAI về các hệ màu trong Đồ họa máy tính?',
+              a: [
+                'RGB là hệ màu cộng dùng cho thiết bị phát sáng như màn hình; trộn cả 3 màu mức tối đa cho màu trắng',
+                'CMY là hệ màu trừ dùng cho in ấn, có công thức chuyển đổi cơ bản C = 1 − R, M = 1 − G, Y = 1 − B',
+                'Hệ màu HSV gần với cảm nhận mắt người, gồm tông màu (Hue), độ bão hòa (Saturation) và độ sáng (Value)',
+                'RGB là hệ màu trừ; mã màu 111 biểu diễn màu đen',
+              ],
+              k: 3,
+              e: 'Đề yêu cầu chọn phát biểu SAI. RGB là hệ màu cộng. Với mỗi kênh chỉ có hai mức 0 và 1, bộ (1, 1, 1) là trắng và (0, 0, 0) là đen.',
+              src: 'Đề Word · tr. 2',
+              section: 1,
+              findFalse: true,
+              why: [
+                'Phát biểu này đúng nên không chọn. RGB cộng ánh sáng. Ba kênh cùng đạt cực đại cho màu trắng.',
+                'Phát biểu này đúng với mô hình CMY lý tưởng khi RGB chuẩn hóa về đoạn [0, 1]. Mỗi kênh mực bù cho một kênh ánh sáng.',
+                'Phát biểu này đúng. H là sắc màu, S là độ bão hòa, V là giá trị sáng trong cách biểu diễn HSV.',
+                null,
+              ],
+            },
+            {
+              q: 'Thuật toán Trung điểm (Midpoint) vẽ đoạn thẳng do ai công bố năm 1967, ai cải tiến năm 1984 và có ưu điểm lớn nhất là gì?',
+              a: [
+                'Bresenham và Cohen; tự động khử răng cưa hoàn hảo',
+                'Pitteway và Van Aken; chỉ dùng phép toán số nguyên, loại bỏ số thực và phép làm tròn nên tốc độ cao',
+                'Sutherland và Hodgman; vẽ được đường nét đứt mà không cần mặt nạ bit',
+                'Lambert và Gouraud; tự động tính được độ dày nét bất kỳ',
+              ],
+              k: 1,
+              e: 'Đáp án gốc ghép Pitteway với năm 1967 và Van Aken với năm 1984. Đây là các mốc phát triển từ công trình của Bresenham. Với đầu mút nguyên, có thể nhân khử mẫu và cập nhật biến quyết định bằng số nguyên.',
+              src: 'Đề Word · tr. 2',
+              section: 2,
+              originalKey: true,
+              why: [
+                'Bresenham gắn với thuật toán vẽ đường dùng số nguyên. Chọn một pixel mỗi bước không tự loại bỏ răng cưa.',
+                null,
+                'Sutherland và Hodgman gắn với cắt xén đa giác. Việc tạo nét đứt cần quy tắc riêng về vị trí bật và tắt nét.',
+                'Lambert và Gouraud thuộc phần chiếu sáng và tô bóng. Độ dày nét không phải kết quả mặc định của Midpoint.',
+              ],
+            },
+            {
+              q: 'Khi vẽ đường tròn (đối xứng 8 phần) và Elip (đối xứng 4 phần), biết 1 điểm (x, y) sẽ suy ra ngay bao nhiêu điểm đối xứng khác? Đồng thời tham số khởi đầu p₁ của thuật toán Bresenham vẽ đường tròn bán kính r là bao nhiêu?',
+              a: [
+                'Đường tròn: 7 điểm, Elip: 3 điểm; p₁ = 3 − 2r',
+                'Đường tròn: 7 điểm, Elip: 3 điểm; p₁ = 1 − r',
+                'Đường tròn: 8 điểm, Elip: 4 điểm; p₁ = 3 − 2r',
+                'Đường tròn: 3 điểm, Elip: 7 điểm; p₁ = 2 − 3r',
+              ],
+              k: 0,
+              e: 'Với điểm ở vị trí tổng quát, đường tròn cho 8 điểm kể cả điểm ban đầu, elip cho 4. Trừ điểm đã biết còn 7 và 3. Bresenham theo công thức đề dùng bắt đầu với 3 − 2r.',
+              src: 'Đề Word · tr. 2',
+              section: 2,
+              tip: 'Nếu điểm nằm trên trục đối xứng hoặc đường chéo của đường tròn thì có thể có các ảnh trùng nhau. Đáp án đếm các vị trí khác nhau trong trường hợp tổng quát.',
+              why: [
+                null,
+                'Hai số đếm đúng, nhưng 1 − r là giá trị khởi đầu của biến thể Midpoint đường tròn nêu trong tài liệu.',
+                '8 và 4 là tổng số vị trí khi tính cả điểm đã biết. Câu hỏi chỉ đếm những điểm khác.',
+                'Đường tròn mới có thêm đối xứng đổi chỗ x và y. Hai số đếm bị đảo, và công thức 2 − 3r không đúng với biến đang xét.',
+              ],
+            },
+            {
+              q: 'Trong thuật toán Trung điểm (Midpoint) vẽ Elip tâm tại gốc tọa độ F(x, y) = b²x² + a²y² − a²b² = 0, ranh giới điểm P₁ giữa Miền 1 và Miền 2 trong 1/4 elip có đặc điểm nào?',
+              a: [
+                'Tiếp tuyến tại P₁ có hệ số góc bằng 0; Miền 1 thỏa mãn b²x \u003e a²y',
+                'Tiếp tuyến tại P₁ có hệ số góc bằng −1; tại P₁ hai thành phần i, j của vectơ gradient có cùng độ lớn; Miền 1 thỏa mãn a²y \u003e b²x',
+                'Tiếp tuyến tại P₁ có hệ số góc bằng +1; tại Miền 1 luôn chọn điểm S hoặc SE',
+                'Ranh giới P₁ luôn nằm tại vị trí x = y với mọi bán trục a, b',
+              ],
+              k: 1,
+              e: 'Ở góc phần tư thứ nhất, đạo hàm là −b²x/(a²y). Tại P₁, hai thành phần gradient 2b²x và 2a²y bằng nhau nên độ dốc là −1. Miền 1 có độ dốc tuyệt đối nhỏ hơn 1, tức a²y \u003e b²x.',
+              src: 'Đề Word · tr. 2',
+              section: 2,
+              why: [
+                'Hệ số góc 0 ứng với đỉnh trên của elip. Bất đẳng thức nêu trong phương án thuộc phía dốc hơn của đường cong.',
+                null,
+                'Khi đi từ đỉnh trên sang phải, đường cong đi xuống nên hệ số góc ở ranh giới là âm. S và SE là cặp ứng viên khi bước theo y ở miền 2.',
+                'Điều kiện là b²x = a²y. Chỉ khi hai bán trục bằng nhau thì điểm chuyển miền trong góc phần tư này có x = y.',
+              ],
+            },
+            {
+              q: 'Trong thuật toán cắt xén đoạn thẳng Sutherland–Cohen, phép toán logic nào trên hai mã 4 bit đầu mút cho biết cả hai điểm nằm ngoài cửa sổ hình chữ nhật (cùng một phía ngoài)?',
+              a: [
+                'Kết quả phép OR hai mã bằng 0000',
+                'Kết quả phép AND hai mã khác 0000',
+                'Kết quả phép OR hai mã khác 0000 và phép AND bằng 0000',
+                'Cả hai mã đều bằng 0000',
+              ],
+              k: 1,
+              e: 'AND giữ lại những bit ngoài cùng bật ở cả hai đầu. Chỉ cần một bit chung thì toàn đoạn ở ngoài cùng một biên và có thể loại ngay.',
+              src: 'Đề Word · tr. 2',
+              section: 2,
+              why: [
+                'OR bằng 0000 chỉ xảy ra khi không đầu mút nào có bit ngoài, tức có thể nhận cả đoạn.',
+                null,
+                'Không có bit ngoài chung nên chưa thể loại ngay. Cần xét tiếp giao với biên.',
+                'Hai mã đều bằng 0000 nghĩa là hai đầu ở trong hoặc trên biên cửa sổ.',
+              ],
+            },
+            {
+              q: 'Trong thuật toán cắt xén vùng đa giác khi duyệt từng cạnh theo cặp đỉnh (S, P), nếu đỉnh S nằm ngoài và đỉnh P nằm trong cửa sổ cắt xén (giao biên tại I) thì ta lưu lại những điểm nào?',
+              a: [
+                'Chỉ lưu P',
+                'Chỉ lưu I',
+                'Không lưu điểm nào',
+                'Lưu cả giao điểm I và đỉnh P',
+              ],
+              k: 3,
+              e: 'Xét từng biên cắt, cạnh từ ngoài vào trong đi qua I rồi tới P. Ghi I trước P để giữ thứ tự các đỉnh của đa giác.',
+              src: 'Đề Word · tr. 2',
+              section: 2,
+              why: [
+                'Chỉ giữ P là quy tắc cho cạnh đi từ trong đến trong. Ở đây cần ghi cả điểm đi vào.',
+                'Chỉ lưu I khi đi từ trong ra ngoài. Ở đây P nằm trong nên cũng phải giữ.',
+                'Bỏ cả hai khi hai đỉnh cùng ở ngoài đối với biên đang xét.',
+                null,
+              ],
+            },
+            {
+              q: 'Với giả thiết đa giác đơn, không tự cắt, phát biểu nào sau đây ĐÚNG khi so sánh hai thuật toán tô màu Flood fill (tô màu tràn) và Scan conversion (tô màu theo đường quét)?',
+              a: [
+                'Flood fill bắt buộc tìm giao điểm với mọi đường quét ngang rồi sắp xếp tăng dần theo x',
+                'Scan conversion xuất phát từ 1 điểm bên trong và gọi đệ quy sang 4 điểm lân cận (x ± 1, y), (x, y ± 1)',
+                'Flood fill xuất phát từ 1 điểm bên trong đa giác rồi loang sang 4 hướng lân cận cho đến khi gặp biên/màu tô; Scan conversion tìm giao điểm các cạnh đa giác với từng đường quét Y = y, sắp xếp x tăng dần và vẽ các đoạn cách quãng',
+                'Cả hai thuật toán đều chỉ tô được hình chữ nhật có cạnh song song trục tọa độ',
+              ],
+              k: 2,
+              e: 'Trong biến thể 4 liên thông, tô tràn thăm các pixel kề đủ điều kiện từ điểm hạt giống. Tô theo đường quét ghép từng cặp giao điểm đã sắp xếp để tô các khoảng trong đa giác.',
+              src: 'Đề Word · tr. 3',
+              section: 2,
+              why: [
+                'Tìm và sắp xếp các giao điểm theo từng dòng là cách làm của thuật toán đường quét.',
+                'Bắt đầu từ điểm hạt giống và lan qua láng giềng là cách tô tràn, không phải quét các cạnh.',
+                null,
+                'Cả hai phương pháp đều có thể xử lý vùng có biên nghiêng và đa giác phức tạp hơn hình chữ nhật.',
+              ],
+            },
+            {
+              q: 'Lý do chính sử dụng tọa độ đồng nhất — (x, y, 1) trong 2D và (x, y, z, 1) trong 3D — là gì?',
+              a: [
+                'Giúp giảm số byte lưu trữ mỗi đỉnh xuống một nửa',
+                'Đưa cả phép tịnh tiến về dạng phép nhân ma trận, giúp gộp nhiều phép biến đổi liên tiếp thành một ma trận duy nhất',
+                'Chuyển đổi trực tiếp đối tượng hình học thành mã màu RGB',
+                'Ngăn hoàn toàn sai số làm tròn khi quay góc lẻ',
+              ],
+              k: 1,
+              e: 'Tọa độ đồng nhất cho phép dùng ma trận 3 × 3 trong 2D hoặc 4 × 4 trong 3D để biểu diễn cả tịnh tiến. Khi đó có thể nhân các ma trận thành một phép gộp.',
+              src: 'Đề Word · tr. 3',
+              section: 3,
+              why: [
+                'Thêm một thành phần tọa độ không tự giảm dung lượng lưu trữ.',
+                null,
+                'Tọa độ mô tả vị trí hoặc hướng. RGB mô tả màu, không phải kết quả của phép đồng nhất hóa.',
+                'Cách biểu diễn này giúp ghép các phép biến đổi nhưng các phép tính số thực vẫn có sai số.',
+              ],
+            },
+            {
+              q: 'Phát biểu nào sau đây ĐÚNG về tính giao hoán của các phép biến đổi 2D cơ sở?',
+              a: [
+                'Phép tịnh tiến và phép quay luôn có tính giao hoán (T · R = R · T)',
+                'Hai phép quay quanh cùng gốc tọa độ không có tính giao hoán',
+                'Hai phép tịnh tiến liên tiếp có tính giao hoán; phép tịnh tiến và phép quay không có tính giao hoán',
+                'Để quay quanh tâm bất kỳ C(xc, yc), ta chỉ cần quay R(θ) rồi tịnh tiến T(−xc, −yc)',
+              ],
+              k: 2,
+              e: 'Hai vectơ dịch cộng được theo bất kỳ thứ tự nào. Trong trường hợp tổng quát, quay và tịnh tiến không giao hoán, dù có những trường hợp đặc biệt như góc quay bằng 0.',
+              src: 'Đề Word · tr. 3',
+              section: 3,
+              why: [
+                'Nếu dịch một điểm rồi quay quanh O, vectơ dịch cũng bị quay. Đổi thứ tự thường cho kết quả khác.',
+                'Trong 2D, hai phép quay cùng tâm gộp lại bằng cách cộng góc. Phép cộng này giao hoán.',
+                null,
+                'Cần dịch tâm C về O, quay, rồi dịch trở lại C. Phương án thiếu bước đưa tâm về gốc trước khi quay.',
+              ],
+            },
+            {
+              q: 'Điểm khác biệt cốt lõi giữa phép chiếu song song (Parallel) và phép chiếu phối cảnh (Perspective) là gì?',
+              a: [
+                'Phép chiếu song song làm vật xa trông nhỏ hơn vật gần; phép chiếu phối cảnh bảo toàn đường song song',
+                'Phép chiếu song song có các tia chiếu song song (tâm chiếu ở vô cực), bảo toàn tỷ lệ và tính song song; phép chiếu phối cảnh có các tia chiếu hội tụ về tâm chiếu, làm vật ở xa nhỏ hơn vật ở gần',
+                'Phép chiếu phối cảnh được ưu tiên dùng cho bản vẽ kỹ thuật CAD',
+                'Hai phép chiếu này cho hình dạng hiển thị giống hệt nhau',
+              ],
+              k: 1,
+              e: 'Chiếu song song dùng các tia cùng phương, giữ quan hệ song song khi hình chiếu không suy biến và giữ tỉ số trên cùng một đường. Phối cảnh có tâm hữu hạn và tạo hiệu ứng xa nhỏ, gần lớn.',
+              src: 'Đề Word · tr. 3',
+              section: 3,
+              why: [
+                'Hiệu ứng vật xa trông nhỏ đi là dấu hiệu của phối cảnh. Các đường song song có thể hội tụ trên ảnh phối cảnh.',
+                null,
+                'Bản vẽ kỹ thuật cần đo kích thước thường ưu tiên chiếu trực giao, một dạng chiếu song song.',
+                'Vật thể có các phần ở độ sâu khác nhau thường cho hình khác nhau giữa hai cách chiếu.',
+              ],
+            },
+            {
+              q: 'Phương pháp khử mặt khuất nào sau đây thuộc nhóm Không gian ảnh (Image-space)?',
+              a: [
+                'Lọc mặt sau (Backface Culling)',
+                'Thuật toán người họa sỹ (Painter\'s Algorithm)',
+                'Cây phân hoạch không gian nhị phân (BSP Tree)',
+                'Vùng đệm độ sâu (Z-buffer)',
+              ],
+              k: 3,
+              e: 'Z-buffer so sánh độ sâu của các mảnh tại từng vị trí ảnh (x, y). Việc quyết định ở cấp pixel là dấu hiệu của phương pháp không gian ảnh.',
+              src: 'Đề Word · tr. 3',
+              section: 4,
+              why: [
+                'Lọc mặt sau xét hướng của từng mặt qua pháp tuyến và hướng nhìn.',
+                'Thuật toán họa sĩ so sánh và sắp thứ tự các mặt để vẽ từ xa đến gần.',
+                'BSP phân hoạch không gian bằng mặt phẳng của các đa giác trước khi duyệt cây.',
+                null,
+              ],
+            },
+            {
+              q: 'Khi áp dụng phương pháp Lọc mặt sau (Backface Culling) cho khối đa diện lồi (các đỉnh mặt phẳng xếp ngược chiều kim đồng hồ nhìn từ ngoài vào để tích có hướng ra pháp tuyến ngoài N⃗), phát biểu nào sau đây ĐÚNG?',
+              a: [
+                'Phương pháp này áp dụng chính xác cho mọi bề mặt cong và đa giác cắt nhau tùy ý',
+                'Nếu vectơ V⃗ hướng từ mắt đến mặt, mặt đó nhìn thấy khi N⃗ · V⃗ ≤ 0 (còn \u003e 0 là mặt sau bị khuất)',
+                'Nếu vectơ V⃗ hướng từ mặt đến mắt, mặt đó nhìn thấy khi N⃗ · V⃗ \u003c 0',
+                'Không cần quan tâm chiều của vectơ V⃗, cứ N⃗ · V⃗ \u003e 0 luôn là mặt trước',
+              ],
+              k: 1,
+              e: 'Ở đây V hướng từ mắt tới mặt. Với một mặt trước, N hướng ra ngoài nên N·V \u003c 0. Đề dùng ≤ 0 để giữ cả trường hợp nhìn cạnh. Tích dương ứng với mặt sau.',
+              src: 'Đề Word · tr. 3',
+              section: 4,
+              why: [
+                'Lọc theo hướng không tự giải quyết mọi giao cắt hoặc trường hợp hai mặt trước che nhau.',
+                null,
+                'Nếu V đi từ mặt tới mắt thì tiêu chuẩn đổi dấu. Mặt trước có N·V \u003e 0, còn bằng 0 là nhìn cạnh.',
+                'Đổi V thành −V làm tích vô hướng đổi dấu nên phải đọc kỹ chiều của V.',
+              ],
+            },
+            {
+              q: 'Phát biểu nào sau đây SAI về thuật toán Cây BSP (Binary Space Partitioning)?',
+              a: [
+                'Nếu mắt người xem nằm đúng trên mặt phẳng chứa đa giác gốc (đa giác trên cạnh / edge-on), vẽ nhánh Trước hay nhánh Sau trước đều được',
+                'Khi người xem ở phía Trước nút gốc, thứ tự duyệt từ sau ra trước là: Sau → Gốc → Trước',
+                'Trong khung cảnh tĩnh, mỗi lần người xem di chuyển sang vị trí mới bắt buộc phải xóa và xây dựng lại cây BSP từ đầu',
+                'Quá trình đệ quy dừng khi mỗi nút chỉ còn chứa 1 đa giác; đa giác nằm vắt ngang mặt phẳng phân chia sẽ bị chia đôi',
+              ],
+              k: 2,
+              e: 'Đề yêu cầu chọn phát biểu SAI. Hình học của cảnh tĩnh giữ nguyên nên có thể tái sử dụng cây BSP. Di chuyển mắt chỉ làm thay đổi cách duyệt.',
+              src: 'Đề Word · tr. 4',
+              section: 4,
+              findFalse: true,
+              why: [
+                'Phát biểu này đúng theo quy ước đề. Khi mắt ở trên mặt phân chia, hai phía không có thứ tự xa gần bắt buộc với nhau ở nút này.',
+                'Phát biểu này đúng. Mắt phía trước thì nhánh sau ở xa, nên vẽ nhánh sau, mặt gốc rồi nhánh trước.',
+                null,
+                'Phát biểu này đúng trong mô hình đơn giản của đề. Đa giác vắt qua cả hai phía cần tách thành mảnh, rồi tiếp tục phân hoạch cho tới khi không còn nhóm cần chia.',
+              ],
+            },
+            {
+              q: 'Hai loại nguồn sáng cơ bản và công thức cường độ sáng theo kỹ thuật tô bóng mặt của Lambert (có tính ánh sáng môi trường Iₐ, kₐ và khoảng cách D từ nguồn sáng tới vật thể) là:',
+              a: [
+                'Ánh sáng điểm & ánh sáng môi trường; I = Iₐkₐ + (Iₛk_d cos θ) / D²',
+                'Ánh sáng gương & ánh sáng phân cực; I = IₐkₐD² + Iₛk_d sin θ',
+                'Ánh sáng song song & ánh sáng khuếch tán; I = Iₛk_d cos θ',
+                'Ánh sáng điểm & tia UV; I = (Iₐkₐ) / D² + Iₛk_d',
+              ],
+              k: 0,
+              e: 'Mô hình trong đề cộng ánh sáng môi trường Iₐkₐ với phần khuếch tán từ nguồn điểm, có hệ số cos θ và suy giảm theo 1/D². Khi nguồn ở sau mặt, phần khuếch tán được chặn ở 0.',
+              src: 'Đề Word · tr. 4',
+              section: 5,
+              why: [
+                null,
+                'Ánh sáng gương và phân cực không phải hai thành phần được hỏi. Lambert dùng cos θ, và hạng môi trường không tăng theo D².',
+                'Công thức chỉ chứa hạng khuếch tán, thiếu cả môi trường lẫn suy giảm theo khoảng cách mà đề yêu cầu.',
+                'Suy giảm theo khoảng cách phải áp dụng cho nguồn điểm. Công thức này còn thiếu hệ số phụ thuộc góc tới.',
+              ],
+            },
+            {
+              q: 'Nhận xét nào sau đây ĐÚNG về tô bóng Lambert / chế độ flat (trong OpenGL)?',
+              a: [
+                'Tạo ra cường độ sáng khác nhau tại từng pixel nên tốc độ rất chậm',
+                'Tạo ra cường độ sáng như nhau cho các điểm trên cùng một mặt phẳng đa giác, tốc độ nhanh nhưng ảnh bị tạo thành nhiều ô sáng; trong chế độ flat của OpenGL, màu của đoạn thẳng lấy theo điểm cuối',
+                'Trong chế độ flat của OpenGL, màu của independent triangle thứ i luôn lấy theo đỉnh thứ 1',
+                'Nội suy vectơ pháp tuyến tại mọi điểm trong đa giác nên hiển thị đốm sáng gương rất rõ',
+              ],
+              k: 1,
+              e: 'Khi dùng Lambert để tính một màu đại diện cho mỗi mặt rồi tô phẳng, ảnh có thể lộ các mảng. Với quy ước đỉnh cuối của OpenGL trong đề, màu đoạn thẳng độc lập lấy từ đỉnh cuối.',
+              src: 'Đề Word · tr. 4',
+              section: 5,
+              why: [
+                'Tô phẳng dùng một giá trị chung trên mặt. Không cần tính lại chiếu sáng riêng cho từng pixel.',
+                null,
+                'Với quy ước đỉnh cuối, tam giác độc lập dùng đỉnh thứ ba của chính tam giác. OpenGL cũng cho phép đổi quy ước nên chữ “luôn” không đúng.',
+                'Nội suy pháp tuyến và tính sáng tại từng điểm là đặc trưng của Phong shading. Lambert chỉ mô tả phản xạ khuếch tán.',
+              ],
+            },
+            {
+              q: 'Khi so sánh Flat, Gouraud và Phong Shading, phát biểu nào sau đây ĐÚNG?',
+              a: [
+                'Gouraud nội suy vectơ pháp tuyến từng pixel; Phong nội suy cường độ sáng từ các đỉnh',
+                'Phong Shading chạy nhanh hơn Flat nhưng hình ảnh thô hơn',
+                'Gouraud Shading mượt hơn Flat nhưng dễ làm mất/méo đốm sáng phản xạ gương (Specular); Phong Shading nội suy vectơ pháp tuyến từng pixel nên hiển thị đốm sáng gương thật nhất nhưng tốn nhiều tính toán nhất',
+                'Thành phần phản xạ gương (Specular) trong mô hình Phong không phụ thuộc vào góc nhìn của mắt',
+              ],
+              k: 2,
+              e: 'Gouraud có thể bỏ lỡ đốm sáng nằm giữa các đỉnh. Phong nội suy rồi chuẩn hóa pháp tuyến để tính chiếu sáng từng mảnh, nên thường giữ đốm sáng tốt hơn và tốn công tính hơn.',
+              src: 'Đề Word · tr. 4',
+              section: 5,
+              why: [
+                'Hai đại lượng nội suy đã bị đổi chỗ. Gouraud nội suy màu hoặc cường độ, còn Phong nội suy pháp tuyến.',
+                'Flat thường ít phép tính hơn vì dùng một màu trên mặt. Phong tính chiếu sáng theo từng mảnh nên thường mượt hơn.',
+                null,
+                'Phản xạ gương trong mô hình Phong phụ thuộc góc giữa hướng phản xạ và hướng tới mắt. Đổi góc nhìn có thể làm đốm sáng dịch chuyển.',
               ],
             },
           ],
